@@ -642,7 +642,7 @@
       color: var(--navy);
     }
 
-    /* Primary Export & Save Buttons (Unified Navy Blue) */
+    /* Primary Export & Save Buttons (All Unified Navy Blue) */
     .img-actions {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -2315,7 +2315,7 @@
       });
     }
 
-    // --- Row Management: Two-tap Item dropdown first, then Qty -> Price -> Next Row Qty ---
+    // --- Row Management: Two-tap Item dropdown first, no keyboard popup on selection ---
     function addRow(focusQty = false, preset = null, skipTabSync = false) {
       const row = document.createElement('div');
       row.className = 'row';
@@ -2364,7 +2364,7 @@
         highlightedIdx = -1;
         setDropdownOnlyMode();
         recalc();
-        focusSafely(qtyInput);
+        nameInput.blur();
       }
 
       function renderDropdown(showAll = false) {
@@ -2454,7 +2454,6 @@
         }
       }
 
-      // First tap: show catalog dropdown without keyboard; Second tap: open keyboard
       nameInput.addEventListener('pointerdown', () => {
         rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
           if (dd !== dropdownEl) dd.hidden = true;
