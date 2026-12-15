@@ -49,7 +49,6 @@
       user-select: none;
     }
 
-    /* Static Header */
     .topbar {
       position: static;
       background: var(--bg);
@@ -85,7 +84,6 @@
       color: var(--muted);
     }
 
-    /* Enterprise Name On/Off Pill Toggle */
     .brand-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -133,7 +131,6 @@
       transform: translateX(13px);
     }
 
-    /* Embedded Action Strip */
     .top-actions {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -185,7 +182,6 @@
       padding: 12px 18px 0;
     }
 
-    /* Airy Borderless Billing Card */
     .one-sheet {
       background: var(--surface);
       border-radius: 22px;
@@ -193,7 +189,6 @@
       padding: 14px 16px 16px;
     }
 
-    /* Pill Ledger Tabs */
     .bill-tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -246,7 +241,6 @@
       color: var(--navy);
     }
 
-    /* Customer Field */
     .sheet-customer {
       margin-bottom: 14px;
     }
@@ -272,7 +266,6 @@
       box-shadow: 0 0 0 2px var(--navy);
     }
 
-    /* Line Items Table (QTY before PRICE) */
     .head, .row {
       display: grid;
       grid-template-columns: 24px minmax(100px, 1.65fr) minmax(60px, 0.82fr) minmax(74px, 1fr) minmax(82px, 1.05fr) 32px;
@@ -329,6 +322,7 @@
       background: var(--surface);
       box-shadow: 0 0 0 2px var(--navy);
     }
+    .row input.name[readonly],
     .row input.name[readonly]:focus {
       background: var(--surface-soft);
       box-shadow: none;
@@ -381,7 +375,6 @@
       color: var(--ink);
     }
 
-    /* Floating Catalog Dropdown */
     .catalog-dropdown {
       position: absolute;
       left: 0;
@@ -441,7 +434,6 @@
       background: var(--navy-tint);
     }
 
-    /* Sheet Footer */
     .sheet-foot {
       margin-top: 14px;
       padding-top: 14px;
@@ -482,7 +474,6 @@
       line-height: 1.15;
     }
 
-    /* Live Receipt Preview */
     .preview-label {
       margin: 26px 4px 10px;
       display: flex;
@@ -592,7 +583,6 @@
       color: var(--navy);
     }
 
-    /* Separate Private Paid / Due Preview Block */
     .due-preview-card {
       margin-top: 14px;
       padding: 16px 18px;
@@ -658,7 +648,6 @@
       color: var(--navy);
     }
 
-    /* Primary Export & Save Buttons */
     .img-actions {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -683,7 +672,6 @@
     .img-btn:hover { background: var(--navy-hover); }
     .img-btn:active { transform: scale(0.99); }
 
-    /* Today's total (inside History) */
     .day-bar {
       margin-bottom: 14px;
       padding: 14px 16px;
@@ -722,7 +710,6 @@
       margin-bottom: 12px;
     }
 
-    /* Bottom Utility Bar */
     .bottom-utility {
       margin-top: 18px;
       padding: 12px 14px;
@@ -760,7 +747,6 @@
     }
     .reset-btn:hover { background: #fecaca; }
 
-    /* Modals & Dialogs */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -858,7 +844,6 @@
       color: var(--danger);
     }
 
-    /* Favorite Star Button in Catalog */
     .fav-btn {
       width: 36px;
       height: 36px;
@@ -897,7 +882,6 @@
       white-space: nowrap;
     }
 
-    /* Private Paid / Due Dialog Stack */
     .due-stack {
       display: flex;
       flex-direction: column;
@@ -929,7 +913,6 @@
       color: var(--navy);
     }
 
-    /* Catalog, History & Archive Lists */
     .inline-form {
       display: flex;
       gap: 8px;
@@ -961,7 +944,6 @@
       flex-shrink: 0;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -1034,17 +1016,13 @@
   </header>
 
   <div class="wrap">
-    <!-- Single Unified Billing Sheet -->
     <section class="one-sheet" aria-label="Active bill workspace">
-      <!-- 5 Pill Ledger Tabs -->
       <nav class="bill-tabs" id="billTabs" aria-label="Active bills"></nav>
 
-      <!-- Single-Line Customer Field -->
       <div class="sheet-customer">
         <input id="customerInput" class="customer-field" type="text" placeholder="Customer" aria-label="Customer" />
       </div>
 
-      <!-- Compact Line Items Table (QTY before PRICE) -->
       <div class="sheet-table">
         <div class="head">
           <span>#</span>
@@ -1057,7 +1035,6 @@
         <div id="rows"></div>
       </div>
 
-      <!-- Sheet Footer -->
       <div class="sheet-foot">
         <button class="add-btn" id="addBtn" type="button">+ Row</button>
         <div class="total-box">
@@ -1067,7 +1044,6 @@
       </div>
     </section>
 
-    <!-- Live Receipt Preview -->
     <div class="preview-label">
       <span>Preview</span>
       <span>Live Receipt</span>
@@ -1104,7 +1080,6 @@
       </div>
     </div>
 
-    <!-- Separate Private Paid / Due Preview Block -->
     <section class="due-preview-card" aria-label="Paid and due summary">
       <div class="due-preview-head">
         <span class="due-preview-title">Paid / Due Summary (Private)</span>
@@ -1126,7 +1101,6 @@
       </div>
     </section>
 
-    <!-- Primary Export & Save Buttons -->
     <div class="img-actions">
       <button class="img-btn" id="downloadImgBtn" type="button">Download Image</button>
       <button class="img-btn" id="shareImgBtn" type="button">
@@ -1136,14 +1110,12 @@
       <button class="img-btn" id="saveBottomBtn" type="button">Save Bill</button>
     </div>
 
-    <!-- Bottom Subsection: Archived/Unsaved + Reset -->
     <section class="bottom-utility" aria-label="Archived bills and reset">
       <button class="archive-btn" id="archiveBtn" type="button">Archived / Unsaved (<span id="archiveCount">0</span>)</button>
       <button class="reset-btn" id="resetBottomBtn" type="button">Reset</button>
     </section>
   </div>
 
-  <!-- Private Paid / Due Calculator Dialog -->
   <div class="modal-backdrop" id="paidDueModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="paidDueTitle">
       <div class="modal-head">
@@ -1171,7 +1143,6 @@
     </div>
   </div>
 
-  <!-- Customer Prompt Dialog (for Reset, Download, Share) -->
   <div class="modal-backdrop" id="customerDialog" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="custDlgTitle">
       <div class="modal-head">
@@ -1187,7 +1158,6 @@
     </div>
   </div>
 
-  <!-- Catalog Modal (Star Favorites + Recency Queue + Remove) -->
   <div class="modal-backdrop" id="catalogModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
       <div class="modal-head">
@@ -1203,7 +1173,6 @@
     </div>
   </div>
 
-  <!-- History Modal -->
   <div class="modal-backdrop" id="historyModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
       <div class="modal-head">
@@ -1228,7 +1197,6 @@
     </div>
   </div>
 
-  <!-- Save Bill Dialog -->
   <div class="modal-backdrop" id="saveDialog" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="saveDlgTitle">
       <div class="modal-head">
@@ -1248,7 +1216,6 @@
     </div>
   </div>
 
-  <!-- Archived / Unsaved Bills Modal -->
   <div class="modal-backdrop" id="archiveModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
       <div class="modal-head">
@@ -1547,7 +1514,6 @@
 
     customerInput.addEventListener('input', () => { touchBillClock(); recalc(); });
 
-    // --- Private Paid / Due Calculator Dialog ---
     function refreshPaidDueDialogValues() {
       const tab = tabsState[activeTabIdx];
       const grand = computeTabSum(tab);
@@ -1602,7 +1568,6 @@
       }
     });
 
-    // --- Catalog with Favorites (Starred) + Recency Queue (MRU) ---
     function normalizeCatalogList(raw) {
       if (!Array.isArray(raw)) return [];
       const seen = new Set();
@@ -1656,7 +1621,6 @@
       $('catalogCount').textContent = String(normalized.length);
     }
 
-    // Moves selected item to the front of its group (starred or unstarred)
     function bumpCatalogUsage(itemName) {
       const clean = String(itemName || '').trim();
       if (!clean) return;
@@ -1741,7 +1705,6 @@
       renderCatalogModal();
     });
 
-    // --- History (Explicitly Saved Bills) ---
     function loadHistory() {
       try {
         return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
@@ -1774,7 +1737,6 @@
       if (document.visibilityState === 'visible') updateDayTotal();
     });
 
-    // --- Archived / Unsaved Bills (Auto-saved on Reset) ---
     function loadArchives() {
       try {
         return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]');
@@ -1974,7 +1936,6 @@
       });
     }
 
-    // --- Export & Backup ---
     function dateStamp() {
       const d = new Date();
       const p = n => String(n).padStart(2, '0');
@@ -2091,7 +2052,6 @@
     $('historyCloseBtn').addEventListener('click', () => { $('historyModal').hidden = true; });
     $('historySearchInput').addEventListener('input', renderHistoryModal);
 
-    // --- Customer Prompt Dialog ---
     function openCustomerDialog(mode) {
       closeAllDropdowns();
       pendingDialogAction = mode;
@@ -2182,7 +2142,6 @@
       }
     });
 
-    // --- Calculation, Tabs Sync & Live Preview ---
     function recalc(skipTabSync = false) {
       if (bulkLoading) return;
       let sum = 0;
@@ -2236,7 +2195,6 @@
       updatePaidDuePreview();
     }
 
-    // --- Canvas Image Export & Share ---
     function renderBillCanvas() {
       const { customer, dateTime, items, sum } = getBillData();
       const displayDate = formatDisplayDateTime(dateTime);
@@ -2427,7 +2385,7 @@
     function focusSafely(el) {
       if (!el) return;
       setTimeout(() => {
-        el.focus();
+        el.focus({ preventScroll: true });
       }, 0);
     }
 
@@ -2444,7 +2402,19 @@
       });
     }
 
-    // --- Row Management ---
+    function dismissMobileKeyboard() {
+      const active = document.activeElement;
+      if (active && typeof active.blur === 'function') {
+        active.blur();
+      }
+      setTimeout(() => {
+        const current = document.activeElement;
+        if (current && typeof current.blur === 'function') {
+          current.blur();
+        }
+      }, 0);
+    }
+
     function addRow(focusQty = false, preset = null, skipTabSync = false) {
       const row = document.createElement('div');
       row.className = 'row';
@@ -2481,12 +2451,11 @@
       function unlockKeyboardMode() {
         nameInput.readOnly = false;
         nameInput.setAttribute('inputmode', 'text');
-        nameInput.focus();
+        nameInput.focus({ preventScroll: true });
       }
 
       setDropdownOnlyMode();
 
-      // Strictly assigns the item name to the current row, updates recency queue, closes dropdown, and removes focus without moving anywhere or opening the mobile keyboard
       function applyCatalogChoice(item) {
         touchBillClock();
         nameInput.value = item;
@@ -2495,10 +2464,8 @@
         highlightedIdx = -1;
         setDropdownOnlyMode();
         recalc();
-        if (document.activeElement && typeof document.activeElement.blur === 'function') {
-          document.activeElement.blur();
-        }
         nameInput.blur();
+        dismissMobileKeyboard();
       }
 
       function renderDropdown(showAll = false) {
@@ -2597,7 +2564,7 @@
         }
       }
 
-      nameInput.addEventListener('pointerdown', e => {
+      nameInput.addEventListener('pointerdown', () => {
         const hasCatalog = loadCatalogEntries().length > 0;
         rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
           if (dd !== dropdownEl) dd.hidden = true;
@@ -2615,11 +2582,9 @@
         }
 
         if (dropdownEl.hidden) {
-          e.preventDefault();
           setDropdownOnlyMode();
           renderDropdown(true);
         } else if (nameInput.readOnly) {
-          e.preventDefault();
           unlockKeyboardMode();
           renderDropdown(false);
         }
@@ -2684,7 +2649,8 @@
           e.stopPropagation();
           dropdownEl.hidden = true;
           setDropdownOnlyMode();
-          focusSafely(qtyInput);
+          nameInput.blur();
+          dismissMobileKeyboard();
         }
       });
 
@@ -2700,7 +2666,6 @@
         });
       });
 
-      // Qty -> Price (Enter or forward Tab)
       qtyInput.addEventListener('keydown', e => {
         if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)) {
           e.preventDefault();
@@ -2709,7 +2674,6 @@
         }
       });
 
-      // Price -> Next Row's Qty (Enter or forward Tab)
       priceInput.addEventListener('keydown', e => {
         if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)) {
           e.preventDefault();
@@ -2744,7 +2708,6 @@
       return row;
     }
 
-    // --- Save Bill ---
     let saveBusy = false;
     function openSaveDialog() {
       closeAllDropdowns();
@@ -2799,7 +2762,6 @@
     $('shareImgBtn').addEventListener('click', () => openCustomerDialog('share'));
     $('saveBottomBtn').addEventListener('click', openSaveDialog);
 
-    // Init
     loadEnterprisePref();
     saveCatalogEntries(loadCatalogEntries());
     saveHistory(loadHistory());
