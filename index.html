@@ -427,6 +427,15 @@
       background: var(--navy-soft);
       color: var(--navy);
     }
+    .catalog-opt.custom-type-opt {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      border-radius: 0 0 10px 10px;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
 
     /* Unified Sheet Footer */
     .sheet-foot {
@@ -2474,36 +2483,56 @@
       const delBtn = row.querySelector('.del');
 
       let highlightedIdx = -1;
+      let typingUnlocked = false;
+      let dropdownOpenedAt = 0;
+
+      function lockForDropdownFirst() {
+        typingUnlocked = false;
+        const hasCatalog = loadCatalog().length > 0;
+        nameInput.readOnly = hasCatalog;
+        nameInput.inputMode = hasCatalog ? 'none' : 'text';
+      }
+
+      function unlockForTyping(selectAll = false) {
+        typingUnlocked = true;
+        nameInput.readOnly = false;
+        nameInput.inputMode = 'text';
+        if (document.activeElement !== nameInput) {
+          nameInput.focus();
+        }
+        if (selectAll && nameInput.value) {
+          nameInput.select();
+        }
+      }
+
+      // Initialize in dropdown-first mode whenever catalog has items
+      lockForDropdownFirst();
 
       function applyCatalogChoice(item) {
         touchBillClock();
         nameInput.value = item;
         dropdownEl.hidden = true;
         highlightedIdx = -1;
+        lockForDropdownFirst();
         recalc();
         focusSafely(qtyInput);
       }
 
-      function renderDropdown() {
+      function renderDropdown(forceShowAll = false) {
         const allItems = loadCatalog();
         if (!allItems.length) {
           dropdownEl.hidden = true;
           highlightedIdx = -1;
           return;
         }
-        const q = nameInput.value.trim().toLowerCase();
+        const q = forceShowAll ? '' : nameInput.value.trim().toLowerCase();
         const matches = q
           ? allItems.filter(it => it.toLowerCase().includes(q))
           : allItems;
 
-        if (!matches.length) {
-          dropdownEl.hidden = true;
-          highlightedIdx = -1;
-          return;
-        }
-
         dropdownEl.innerHTML = '';
         highlightedIdx = -1;
+
         matches.forEach(item => {
           const opt = document.createElement('button');
           opt.type = 'button';
@@ -2544,11 +2573,28 @@
 
           dropdownEl.appendChild(opt);
         });
+
+        // Explicit second-tap / custom typing action inside dropdown
+        const customOpt = document.createElement('button');
+        customOpt.type = 'button';
+        customOpt.tabIndex = -1;
+        customOpt.className = 'catalog-opt custom-type-opt';
+        customOpt.textContent = typingUnlocked ? 'Typing custom item…' : '⌨ Tap again to type custom name…';
+        customOpt.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          unlockForTyping(true);
+          renderDropdown(false);
+        });
+        dropdownEl.appendChild(customOpt);
+
+        if (dropdownEl.hidden) {
+          dropdownOpenedAt = performance.now();
+        }
         dropdownEl.hidden = false;
       }
 
       function updateDropdownHighlight() {
-        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt'));
+        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt:not(.custom-type-opt)'));
         opts.forEach((opt, i) => {
           opt.classList.toggle('active', i === highlightedIdx);
         });
@@ -2557,21 +2603,75 @@
         }
       }
 
+      // First tap opens catalog dropdown without keyboard; second tap unlocks keyboard
+      nameInput.addEventListener('pointerdown', () => {
+        const allItems = loadCatalog();
+        if (!allItems.length) {
+          unlockForTyping(false);
+          return;
+        }
+        if (!typingUnlocked) {
+          if (!dropdownEl.hidden) {
+            // Second tap on the same item cell -> open keyboard
+            unlockForTyping(true);
+            renderDropdown(false);
+          } else {
+            // First tap -> keep readOnly so mobile OS keyboard stays hidden
+            lockForDropdownFirst();
+          }
+        }
+      });
+
+      nameInput.addEventListener('click', () => {
+        const allItems = loadCatalog();
+        if (!allItems.length) return;
+        // Handle second tap/click if dropdown was already open before this interaction
+        if (!typingUnlocked && !dropdownEl.hidden && (performance.now() - dropdownOpenedAt) > 120) {
+          unlockForTyping(true);
+          renderDropdown(false);
+        }
+      });
+
       nameInput.addEventListener('focus', () => {
         rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
           if (dd !== dropdownEl) dd.hidden = true;
         });
-        renderDropdown();
+        const allItems = loadCatalog();
+        if (!allItems.length) {
+          unlockForTyping(false);
+          return;
+        }
+        // If focused via keyboard Tab (not pointer), allow immediate typing while showing dropdown
+        if (!typingUnlocked && nameInput.matches(':focus-visible')) {
+          unlockForTyping(true);
+          renderDropdown(false);
+          return;
+        }
+        renderDropdown(!typingUnlocked);
+      });
+
+      nameInput.addEventListener('blur', () => {
+        // Reset back to dropdown-first mode on blur so the next tap shows catalog first
+        setTimeout(() => {
+          if (document.activeElement !== nameInput) {
+            lockForDropdownFirst();
+          }
+        }, 0);
       });
 
       nameInput.addEventListener('input', () => {
         touchBillClock();
-        renderDropdown();
+        renderDropdown(false);
         recalc();
       });
 
       nameInput.addEventListener('keydown', e => {
-        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt'));
+        // If desktop user starts typing a printable character while readOnly, unlock immediately
+        if (!typingUnlocked && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          unlockForTyping(false);
+        }
+
+        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt:not(.custom-type-opt)'));
         if (!dropdownEl.hidden && opts.length) {
           if (e.key === 'ArrowDown') {
             e.preventDefault();
