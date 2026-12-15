@@ -7,25 +7,22 @@
   <title>Javadwala — Billing</title>
   <style>
     :root {
-      color-scheme: light;
       --bg: #f7f8fa;
-      --paper: #ffffff;
-      --surface: #f1f4f9;
-      --surface-hover: #e8edf5;
+      --surface: #ffffff;
+      --surface-soft: #f0f2f6;
       --ink: #0f172a;
       --muted: #64748b;
       --subtle: #94a3b8;
-      --hairline: rgba(15, 23, 42, 0.06);
-      --navy: #1e3a8a;
-      --navy-deep: #0f172a;
-      --navy-hover: #172554;
-      --navy-soft: #eef2ff;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-      --shadow-float: 0 18px 40px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --navy: #0f294a;
+      --navy-hover: #173b69;
+      --navy-soft: #eaf0f8;
+      --navy-tint: #dbe6f5;
+      --line: #e5e9f0;
+      --danger: #b91c1c;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-float: 0 14px 34px rgba(15, 23, 42, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -38,7 +35,6 @@
       color: var(--ink);
       font-size: 15px;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     button, input {
@@ -51,24 +47,22 @@
       user-select: none;
     }
 
-    /* Non-sticky, airy header that never overlaps inputs */
+    /* Static Header (scrolls naturally, no sticky bar) */
     .topbar {
       position: static;
-      background: transparent;
+      background: var(--bg);
     }
     .topbar-inner {
       max-width: 720px;
       margin: 0 auto;
-      padding: 24px 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 20px 18px 8px;
     }
-    .header-top-row {
+    .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .brand-block {
       display: flex;
@@ -77,11 +71,11 @@
       flex-wrap: wrap;
     }
     .brand {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.04em;
-      color: var(--navy-deep);
-      line-height: 1;
+      color: var(--navy);
+      line-height: 1.05;
     }
     .place {
       font-size: 14px;
@@ -89,126 +83,122 @@
       color: var(--muted);
     }
 
-    /* Pill Toggle Switch for Enterprise Name */
-    .brand-toggle {
+    /* Enterprise Name On/Off Pill Toggle */
+    .brand-toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 7px 13px;
+      gap: 8px;
+      height: 36px;
+      padding: 0 13px;
+      border: 0;
       border-radius: 999px;
-      background: var(--paper);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      color: var(--muted);
-      font-size: 12.5px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform .15s ease, box-shadow .15s ease;
+      transition: background .15s, color .15s;
     }
-    .brand-toggle:hover {
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    .brand-toggle-btn:hover { background: var(--navy-tint); }
+    .brand-toggle-btn[aria-pressed="true"] {
+      background: var(--navy-soft);
+      color: var(--navy);
     }
-    .brand-toggle input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .toggle-track {
+    .toggle-pill {
       position: relative;
-      width: 36px;
-      height: 20px;
+      width: 30px;
+      height: 17px;
       border-radius: 999px;
       background: #cbd5e1;
-      transition: background .2s ease;
+      transition: background .15s;
+      flex-shrink: 0;
     }
-    .toggle-thumb {
+    .toggle-pill::after {
+      content: "";
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
+      top: 2.5px;
+      left: 2.5px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-      transition: transform .2s ease;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,.18);
+      transition: transform .15s;
     }
-    .brand-toggle input:checked + .toggle-track {
+    .brand-toggle-btn[aria-pressed="true"] .toggle-pill {
       background: var(--navy);
     }
-    .brand-toggle input:checked + .toggle-track .toggle-thumb {
-      transform: translateX(16px);
-    }
-    .brand-toggle-text {
-      color: var(--ink);
-      font-weight: 650;
+    .brand-toggle-btn[aria-pressed="true"] .toggle-pill::after {
+      transform: translateX(13px);
     }
 
-    /* Second Header Row: Catalog, History, Reset, Share */
+    /* Embedded Action Strip (blends directly into #f7f8fa background) */
     .top-actions {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
     .nav-btn {
-      height: 42px;
-      padding: 0 12px;
-      border: 0;
-      border-radius: 14px;
-      background: var(--paper);
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid rgba(15, 41, 74, 0.14);
+      border-radius: 999px;
+      background: transparent;
       color: var(--ink);
       font-size: 13.5px;
-      font-weight: 650;
-      white-space: nowrap;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.045);
-      transition: background .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
     }
     .nav-btn:hover {
-      background: var(--surface);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+      background: rgba(15, 41, 74, 0.06);
+      border-color: rgba(15, 41, 74, 0.28);
     }
-    .nav-btn:active {
-      transform: scale(0.985);
-    }
-    .nav-btn.reset-nav:hover {
-      background: var(--danger-soft);
+    .nav-btn.danger-subtle:hover {
+      background: rgba(185, 28, 28, 0.07);
+      border-color: rgba(185, 28, 28, 0.25);
       color: var(--danger);
     }
     .nav-btn.primary {
       background: var(--navy);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(30, 58, 138, 0.42);
+      border-color: var(--navy);
+      color: #fff;
     }
     .nav-btn.primary:hover {
       background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+    .share-ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .wrap {
       max-width: 720px;
       margin: 0 auto;
-      padding: 6px 18px 0;
+      padding: 12px 18px 0;
     }
 
-    /* Elevated Borderless Billing Sheet */
+    /* Airy Borderless Billing Card */
     .one-sheet {
-      background: var(--paper);
-      border-radius: 24px;
+      background: var(--surface);
+      border-radius: 22px;
       box-shadow: var(--shadow-card);
-      padding: 16px;
-      overflow: visible;
+      padding: 14px 16px 16px;
     }
 
-    /* 5 Floating Pill Ledger Tabs */
+    /* Pill Ledger Tabs */
     .bill-tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
       padding: 5px;
-      background: var(--surface);
-      border-radius: 16px;
+      background: var(--surface-soft);
+      border-radius: 15px;
       margin-bottom: 14px;
     }
     .bill-tab {
@@ -217,27 +207,27 @@
       align-items: flex-start;
       justify-content: center;
       gap: 2px;
-      padding: 9px 10px;
+      padding: 8px 10px;
       background: transparent;
       border: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       text-align: left;
       color: var(--muted);
       min-width: 0;
-      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+      transition: background .15s, color .15s, box-shadow .15s;
     }
     .bill-tab:hover:not(.active) {
-      background: rgba(255, 255, 255, 0.6);
       color: var(--ink);
+      background: rgba(255, 255, 255, 0.55);
     }
     .bill-tab.active {
-      background: var(--paper);
+      background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
     .tab-name {
       width: 100%;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -245,7 +235,7 @@
     }
     .tab-total {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
@@ -254,45 +244,41 @@
       color: var(--navy);
     }
 
-    /* Single-Line Customer Field */
+    /* Customer Field */
     .sheet-customer {
       margin-bottom: 14px;
     }
     .customer-field {
       width: 100%;
-      height: 46px;
-      padding: 0 16px;
-      border: 2px solid transparent;
-      border-radius: 14px;
-      background: var(--surface);
+      height: 44px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--surface-soft);
       color: var(--ink);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       outline: none;
-      transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+      transition: background .15s, box-shadow .15s;
     }
     .customer-field::placeholder {
       color: var(--subtle);
       font-weight: 500;
     }
     .customer-field:focus {
-      background: var(--paper);
-      border-color: var(--navy);
-      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--navy);
     }
 
-    /* Airy Line Items Grid (QTY before PRICE) */
-    .sheet-table {
-      padding: 0;
-    }
+    /* Line Items Table (QTY before PRICE) */
     .head, .row {
       display: grid;
-      grid-template-columns: 24px minmax(98px, 1.65fr) minmax(62px, .82fr) minmax(76px, 1fr) minmax(84px, 1.05fr) 32px;
+      grid-template-columns: 24px minmax(100px, 1.65fr) minmax(60px, 0.82fr) minmax(74px, 1fr) minmax(82px, 1.05fr) 32px;
       gap: 8px;
       align-items: center;
     }
     .head {
-      padding: 6px 4px 10px;
+      padding: 4px 4px 10px;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
@@ -307,7 +293,7 @@
     }
 
     .row {
-      padding: 5px 4px;
+      padding: 6px 2px;
     }
 
     .idx {
@@ -327,32 +313,34 @@
     .row input {
       width: 100%;
       min-width: 0;
-      height: 44px;
+      height: 42px;
       padding: 0 11px;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      background: var(--surface);
+      border: 0;
+      border-radius: 11px;
+      background: var(--surface-soft);
       color: var(--ink);
       outline: none;
-      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+      transition: background .15s, box-shadow .15s;
     }
     .row input::placeholder { color: var(--subtle); }
     .row input:focus {
-      background: var(--paper);
-      border-color: var(--navy);
-      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--navy);
     }
 
     .name {
       font-family: var(--sans);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 500;
       text-align: left;
+    }
+    .name[readonly] {
+      cursor: pointer;
     }
     .qty, .price {
       font-family: var(--mono);
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
     .qty { text-align: center; }
@@ -364,7 +352,6 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
-      padding-right: 2px;
     }
     .subtotal.zero {
       color: var(--subtle);
@@ -381,25 +368,25 @@
       font-size: 20px;
       line-height: 1;
       padding: 0;
-      transition: background .15s ease, color .15s ease;
+      transition: background .15s, color .15s;
     }
     .del:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
+      background: var(--surface-soft);
+      color: var(--ink);
     }
 
-    /* Floating Catalog Autocomplete Dropdown */
+    /* Floating Catalog Dropdown */
     .catalog-dropdown {
       position: absolute;
       left: 0;
       top: calc(100% + 6px);
-      min-width: 210px;
+      min-width: 220px;
       width: 100%;
-      max-height: 220px;
+      max-height: 230px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       z-index: 40;
-      background: var(--paper);
+      background: var(--surface);
       border-radius: 14px;
       box-shadow: var(--shadow-float);
       padding: 6px;
@@ -427,21 +414,22 @@
       background: var(--navy-soft);
       color: var(--navy);
     }
-    .catalog-opt.custom-type-opt {
-      margin-top: 4px;
-      padding-top: 10px;
-      border-top: 1px solid var(--hairline);
-      border-radius: 0 0 10px 10px;
+    .catalog-opt.type-hint {
       color: var(--navy);
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      margin-top: 4px;
+    }
+    .catalog-opt.type-hint:hover {
+      background: var(--navy-tint);
     }
 
-    /* Unified Sheet Footer */
+    /* Sheet Footer */
     .sheet-foot {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid var(--hairline);
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -451,15 +439,14 @@
       height: 42px;
       padding: 0 18px;
       border: 0;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--navy-soft);
       color: var(--navy);
       font-size: 14px;
       font-weight: 700;
-      transition: background .15s ease, transform .12s ease;
+      transition: background .15s;
     }
-    .add-btn:hover { background: #e0e7ff; }
-    .add-btn:active { transform: scale(0.98); }
+    .add-btn:hover { background: var(--navy-tint); }
 
     .total-box { text-align: right; }
     .total-label {
@@ -475,26 +462,26 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
-      color: var(--navy-deep);
+      color: var(--navy);
       line-height: 1.15;
     }
 
-    /* Receipt Preview Section */
+    /* Live Receipt Preview */
     .preview-label {
-      margin: 28px 4px 10px;
+      margin: 26px 4px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .08em;
+      letter-spacing: .09em;
       color: var(--muted);
     }
     .preview-card {
-      background: var(--paper);
+      background: var(--surface);
       border-radius: 22px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       font-family: var(--mono);
       font-size: 13.5px;
       box-shadow: var(--shadow-card);
@@ -503,36 +490,35 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--hairline);
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
     .preview-brand {
       font-family: var(--sans);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.025em;
       text-transform: uppercase;
-      color: var(--navy-deep);
+      color: var(--navy);
     }
     .preview-place {
       font-family: var(--sans);
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
       margin-top: 2px;
     }
     .preview-for {
       font-family: var(--sans);
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 14px;
       font-weight: 700;
       color: var(--ink);
     }
-    .preview-for.no-brand {
+    .preview-head.no-enterprise .preview-for {
       margin-top: 0;
-      font-size: 15px;
     }
     .preview-meta-right {
       text-align: right;
@@ -540,24 +526,20 @@
       color: var(--muted);
     }
     .preview-tag {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--navy-soft);
       font-family: var(--sans);
-      font-size: 10.5px;
       font-weight: 800;
+      font-size: 11.5px;
       color: var(--navy);
       letter-spacing: .08em;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .preview-table {
       width: 100%;
       border-collapse: collapse;
     }
     .preview-table th {
-      padding: 7px 4px;
-      border-bottom: 1px solid var(--hairline);
+      padding: 6px 4px 8px;
+      border-bottom: 1px solid var(--line);
       color: var(--muted);
       font-family: var(--sans);
       font-size: 11px;
@@ -567,12 +549,9 @@
       letter-spacing: .05em;
     }
     .preview-table td {
-      padding: 9px 4px;
-      border-bottom: 1px solid var(--hairline);
+      padding: 8px 4px;
+      border-bottom: 1px solid #f1f5f9;
       font-size: 13.5px;
-    }
-    .preview-table tbody tr:last-child td {
-      border-bottom: 0;
     }
     .preview-table th:nth-child(n+3),
     .preview-table td:nth-child(n+3) {
@@ -591,120 +570,102 @@
       align-items: center;
       margin-top: 12px;
       padding-top: 14px;
-      border-top: 2px solid var(--navy-deep);
+      border-top: 2px solid var(--navy);
       font-weight: 800;
-      font-size: 16px;
-      color: var(--navy-deep);
-    }
-    #previewTotal {
-      font-size: 20px;
+      font-size: 17px;
+      color: var(--navy);
     }
 
-    /* Separate Private Paid / Due Preview Block (Display-only, Modal-driven editing) */
-    .paid-due-block {
+    /* Separate Private Paid / Due Preview Block */
+    .due-preview-card {
       margin-top: 14px;
-      background: var(--paper);
-      border-radius: 20px;
       padding: 16px 18px;
+      background: var(--surface);
+      border-radius: 20px;
       box-shadow: var(--shadow-card);
     }
-    .paid-due-head {
+    .due-preview-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
     }
-    .paid-due-title {
+    .due-preview-title {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .07em;
-      color: var(--ink);
-    }
-    .paid-due-note {
-      font-size: 11.5px;
       color: var(--muted);
-      margin-left: 6px;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
     }
-    .paid-due-edit-btn {
+    .calc-btn {
       height: 34px;
       padding: 0 14px;
       border: 0;
-      border-radius: 10px;
+      border-radius: 999px;
       background: var(--navy-soft);
       color: var(--navy);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      transition: background .15s ease;
+      transition: background .15s;
     }
-    .paid-due-edit-btn:hover {
-      background: #e0e7ff;
-    }
-    .paid-due-grid {
+    .calc-btn:hover { background: var(--navy-tint); }
+    .due-preview-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
-    .pd-tile {
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: var(--surface);
+    .due-pill {
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: 13px;
     }
-    .pd-tile.due-tile {
+    .due-pill.due-highlight {
       background: var(--navy-soft);
     }
-    .pd-tile-label {
-      font-size: 10.5px;
+    .due-pill-label {
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .06em;
       color: var(--muted);
     }
-    .pd-tile.due-tile .pd-tile-label {
-      color: var(--navy);
-    }
-    .pd-tile-val {
-      margin-top: 4px;
+    .due-pill-val {
+      margin-top: 3px;
       font-family: var(--mono);
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
-    .pd-tile.due-tile .pd-tile-val {
+    .due-pill.due-highlight .due-pill-val {
       color: var(--navy);
     }
 
-    /* Primary Export & Save Buttons */
+    /* Primary Export & Save Buttons (Unified Navy Blue) */
     .img-actions {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .img-btn {
       height: 48px;
       border: 0;
-      border-radius: 15px;
+      border-radius: 14px;
       background: var(--navy);
-      color: #ffffff;
+      color: #fff;
       font-size: 14px;
       font-weight: 700;
-      box-shadow: 0 8px 18px -6px rgba(30, 58, 138, 0.45);
-      transition: background .15s ease, transform .12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.16);
+      transition: background .15s, transform .1s;
     }
     .img-btn:hover { background: var(--navy-hover); }
-    .img-btn:active { transform: scale(0.985); }
-    .img-btn.secondary {
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-    .img-btn.secondary:hover { background: var(--surface); }
+    .img-btn:active { transform: scale(0.99); }
 
     /* Today's total (inside History) */
     .day-bar {
@@ -715,10 +676,10 @@
       justify-content: space-between;
       gap: 12px;
       background: var(--navy-soft);
-      border-radius: 14px;
+      border-radius: 15px;
     }
     .day-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .08em;
@@ -726,13 +687,13 @@
     }
     .day-count {
       margin-top: 2px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--muted);
     }
     .day-total {
       font-family: var(--mono);
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
@@ -745,13 +706,13 @@
       margin-bottom: 12px;
     }
 
-    /* Bottom Utility Bar: Archived/Unsaved + Reset */
+    /* Bottom Utility Bar */
     .bottom-utility {
-      margin-top: 22px;
+      margin-top: 18px;
       padding: 12px 14px;
-      background: var(--paper);
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -759,32 +720,29 @@
       flex-wrap: wrap;
     }
     .archive-btn {
-      height: 38px;
-      padding: 0 14px;
+      height: 40px;
+      padding: 0 15px;
       border: 0;
-      border-radius: 11px;
-      background: var(--surface);
+      border-radius: 12px;
+      background: var(--surface-soft);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
     }
-    .archive-btn:hover { background: var(--surface-hover); }
+    .archive-btn:hover { background: var(--navy-soft); color: var(--navy); }
 
     .reset-btn {
-      height: 38px;
+      height: 40px;
       padding: 0 16px;
       border: 0;
-      border-radius: 11px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 650;
+      border-radius: 12px;
+      background: #fee2e2;
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 700;
       white-space: nowrap;
     }
-    .reset-btn:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
+    .reset-btn:hover { background: #fecaca; }
 
     /* Modals & Dialogs */
     .modal-backdrop {
@@ -802,9 +760,9 @@
     .modal-box {
       width: 100%;
       max-width: 480px;
-      max-height: 86vh;
+      max-height: 85vh;
       overflow: auto;
-      background: var(--paper);
+      background: var(--surface);
       border-radius: 22px;
       padding: 22px;
       box-shadow: var(--shadow-float);
@@ -814,13 +772,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .modal-title {
       font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--navy-deep);
+      color: var(--ink);
     }
     .modal-msg {
       font-size: 13.5px;
@@ -832,18 +790,17 @@
       width: 100%;
       height: 44px;
       padding: 0 14px;
-      border: 2px solid transparent;
+      border: 0;
       border-radius: 12px;
-      background: var(--surface);
+      background: var(--surface-soft);
       color: var(--ink);
       font-size: 15px;
       font-weight: 500;
       outline: none;
     }
     .modal-input:focus {
-      background: var(--paper);
-      border-color: var(--navy);
-      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--navy);
     }
 
     .modal-actions {
@@ -854,37 +811,47 @@
       flex-wrap: wrap;
     }
     .dlg-btn {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 11px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 12px;
       border: 0;
-      background: var(--surface);
+      background: var(--surface-soft);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .dlg-btn:hover { background: var(--surface-hover); }
+    .dlg-btn:hover { background: var(--navy-tint); color: var(--navy); }
     .dlg-btn.primary {
       background: var(--navy);
-      color: #ffffff;
+      color: #fff;
     }
-    .dlg-btn.primary:hover { background: var(--navy-hover); }
+    .dlg-btn.primary:hover {
+      background: var(--navy-hover);
+      color: #fff;
+    }
     .dlg-btn.danger {
-      background: var(--danger-soft);
+      background: #fee2e2;
       color: var(--danger);
     }
-    .dlg-btn.danger:hover { background: #fee2e2; }
+    .dlg-btn.danger:hover {
+      background: #fecaca;
+      color: var(--danger);
+    }
 
     /* Private Paid / Due Dialog Stack */
     .due-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .due-stat-card {
       padding: 12px 14px;
       border-radius: 14px;
-      background: var(--surface);
+      background: var(--surface-soft);
     }
     .due-stat-label {
       font-size: 11px;
@@ -920,17 +887,13 @@
     }
     .list-item {
       border-radius: 14px;
-      background: var(--surface);
       padding: 11px 14px;
+      background: var(--surface-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-size: 14px;
-    }
-    .list-item-main {
-      min-width: 0;
-      flex: 1;
     }
     .list-meta {
       font-size: 12px;
@@ -942,18 +905,6 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    .catalog-edit-input {
-      width: 100%;
-      height: 36px;
-      padding: 0 10px;
-      border: 2px solid var(--navy);
-      border-radius: 10px;
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
 
     /* Toast */
     .toast {
@@ -962,13 +913,13 @@
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       z-index: 80;
-      background: var(--navy-deep);
-      color: #ffffff;
+      background: var(--navy);
+      color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      box-shadow: var(--shadow-float);
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s, transform .2s;
@@ -979,53 +930,56 @@
     }
 
     @media (max-width: 560px) {
-      .bill-tab { padding: 8px 7px; }
+      .brand { font-size: 26px; }
+      .bill-tab { padding: 7px 6px; }
       .tab-name { font-size: 11px; }
       .tab-total { font-size: 11px; }
     }
     @media (max-width: 520px) {
-      .topbar-inner { padding: 18px 14px 12px; }
-      .brand { font-size: 28px; }
-      .wrap { padding: 4px 12px 0; }
-      .one-sheet { padding: 12px; border-radius: 20px; }
+      .topbar-inner { padding: 16px 14px 6px; }
+      .wrap { padding: 10px 14px 0; }
+      .one-sheet { padding: 12px; border-radius: 18px; }
+      .top-actions { gap: 6px; }
+      .nav-btn { font-size: 12.5px; padding: 0 8px; }
       .head, .row {
-        grid-template-columns: 18px minmax(72px, 1.45fr) minmax(48px, .78fr) minmax(58px, 1fr) minmax(66px, 1.05fr) 28px;
+        grid-template-columns: 20px minmax(78px, 1.45fr) minmax(48px, 0.78fr) minmax(60px, 1fr) minmax(66px, 1fr) 28px;
         gap: 5px;
       }
-      .row input { height: 40px; padding: 0 7px; font-size: 13.5px; border-radius: 10px; }
-      .subtotal { font-size: 13.5px; }
+      .row input { height: 40px; padding: 0 7px; font-size: 14px; }
       .img-actions { grid-template-columns: 1fr; gap: 10px; }
-      .top-actions { gap: 7px; }
-      .nav-btn { padding: 0 6px; font-size: 12px; height: 40px; }
+      .due-preview-grid { gap: 7px; }
+      .due-pill { padding: 9px 9px; }
+      .due-pill-val { font-size: 14px; }
     }
   </style>
 </head>
 <body>
-  <!-- Non-sticky Two-Row Header -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="header-top-row">
+      <div class="brand-row">
         <div class="brand-block">
           <div class="brand">Javadwala</div>
           <div class="place">Mandsaur</div>
         </div>
-        <label class="brand-toggle" title="Show or hide Javadwala Mandsaur on receipt and exports">
-          <input type="checkbox" id="brandToggleInput" checked />
-          <span class="toggle-track"><span class="toggle-thumb"></span></span>
-          <span class="brand-toggle-text" id="brandToggleLabel">Header: On</span>
-        </label>
+        <button class="brand-toggle-btn" id="enterpriseToggleBtn" type="button" aria-pressed="true" title="Show or hide Javadwala Mandsaur on bill">
+          <span class="toggle-pill" aria-hidden="true"></span>
+          <span id="enterpriseToggleLabel">Enterprise: On</span>
+        </button>
       </div>
       <div class="top-actions">
         <button class="nav-btn" id="catalogBtn" type="button">Catalog (<span id="catalogCount">0</span>)</button>
         <button class="nav-btn" id="historyBtn" type="button">History (<span id="historyCount">0</span>)</button>
-        <button class="nav-btn reset-nav" id="resetTopBtn" type="button">Reset</button>
-        <button class="nav-btn primary" id="shareTopBtn" type="button">📤 Share</button>
+        <button class="nav-btn danger-subtle" id="resetTopBtn" type="button">Reset</button>
+        <button class="nav-btn primary" id="shareTopBtn" type="button">
+          <svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>Share</span>
+        </button>
       </div>
     </div>
   </header>
 
   <div class="wrap">
-    <!-- Elevated Borderless Billing Sheet -->
+    <!-- Single Unified Billing Sheet -->
     <section class="one-sheet" aria-label="Active bill workspace">
       <!-- 5 Pill Ledger Tabs -->
       <nav class="bill-tabs" id="billTabs" aria-label="Active bills"></nav>
@@ -1035,7 +989,7 @@
         <input id="customerInput" class="customer-field" type="text" placeholder="Customer" aria-label="Customer" />
       </div>
 
-      <!-- Line Items Table (QTY before PRICE) -->
+      <!-- Compact Line Items Table (QTY before PRICE) -->
       <div class="sheet-table">
         <div class="head">
           <span>#</span>
@@ -1058,15 +1012,15 @@
       </div>
     </section>
 
-    <!-- Live Receipt Preview Below -->
+    <!-- Live Receipt Preview -->
     <div class="preview-label">
       <span>Preview</span>
       <span>Live Receipt</span>
     </div>
     <div class="preview-card">
-      <div class="preview-head">
+      <div class="preview-head" id="previewHead">
         <div>
-          <div id="previewBrandWrap">
+          <div id="previewEnterpriseBlock">
             <div class="preview-brand">Javadwala</div>
             <div class="preview-place">Mandsaur</div>
           </div>
@@ -1095,33 +1049,36 @@
       </div>
     </div>
 
-    <!-- Separate Private Paid / Due Preview Block (Display-only, Modal-driven editing) -->
-    <section class="paid-due-block" aria-label="Paid and due summary">
-      <div class="paid-due-head">
-        <div class="paid-due-title">Paid / Due <span class="paid-due-note">(Private — not on receipt)</span></div>
-        <button class="paid-due-edit-btn" id="paidDueBtn" type="button">Edit Paid</button>
+    <!-- Separate Private Paid / Due Preview Block (Display-Only, Edits via Modal) -->
+    <section class="due-preview-card" aria-label="Paid and due summary">
+      <div class="due-preview-head">
+        <span class="due-preview-title">Paid / Due Summary (Private)</span>
+        <button class="calc-btn" id="paidDueBtn" type="button">Edit Paid</button>
       </div>
-      <div class="paid-due-grid">
-        <div class="pd-tile">
-          <div class="pd-tile-label">Total</div>
-          <div class="pd-tile-val" id="pdPreviewTotal">₹0</div>
+      <div class="due-preview-grid">
+        <div class="due-pill">
+          <div class="due-pill-label">Total</div>
+          <div class="due-pill-val" id="duePrevTotal">₹0</div>
         </div>
-        <div class="pd-tile">
-          <div class="pd-tile-label">Paid</div>
-          <div class="pd-tile-val" id="pdPreviewPaid">₹0</div>
+        <div class="due-pill">
+          <div class="due-pill-label">Paid</div>
+          <div class="due-pill-val" id="duePrevPaid">₹0</div>
         </div>
-        <div class="pd-tile due-tile">
-          <div class="pd-tile-label">Due</div>
-          <div class="pd-tile-val" id="pdPreviewDue">₹0</div>
+        <div class="due-pill due-highlight">
+          <div class="due-pill-label">Due</div>
+          <div class="due-pill-val" id="duePrevDue">₹0</div>
         </div>
       </div>
     </section>
 
-    <!-- Primary Export & Save Buttons -->
+    <!-- Primary Export & Save Buttons (All Unified Navy Blue) -->
     <div class="img-actions">
       <button class="img-btn" id="downloadImgBtn" type="button">Download Image</button>
-      <button class="img-btn secondary" id="shareImgBtn" type="button">📤 Share Image</button>
-      <button class="img-btn secondary" id="saveBottomBtn" type="button">Save Bill</button>
+      <button class="img-btn" id="shareImgBtn" type="button">
+        <svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        <span>Share Image</span>
+      </button>
+      <button class="img-btn" id="saveBottomBtn" type="button">Save Bill</button>
     </div>
 
     <!-- Bottom Subsection: Archived/Unsaved + Reset -->
@@ -1131,12 +1088,12 @@
     </section>
   </div>
 
-  <!-- Private Paid / Due Calculator Dialog (not shown on bill or exported image) -->
+  <!-- Private Paid / Due Calculator Dialog -->
   <div class="modal-backdrop" id="paidDueModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="paidDueTitle">
       <div class="modal-head">
         <div class="modal-title" id="paidDueTitle">Paid / Due</div>
-        <button class="dlg-btn" id="dlgPaidDoneBtn" type="button">Done</button>
+        <button class="dlg-btn" id="paidDueCloseBtn" type="button">Done</button>
       </div>
       <div class="due-stack">
         <div class="due-stat-card">
@@ -1145,7 +1102,7 @@
         </div>
         <div class="due-stat-card">
           <label class="due-stat-label" for="dlgPaidInput" style="display:block;margin-bottom:6px;">Paid</label>
-          <input id="dlgPaidInput" class="modal-input" type="text" inputmode="decimal" placeholder="0" style="font-family:var(--mono);font-weight:700;background:var(--paper);" />
+          <input id="dlgPaidInput" class="modal-input" type="text" inputmode="decimal" placeholder="0" style="font-family:var(--mono);font-weight:700;" />
         </div>
         <div class="due-stat-card highlight">
           <div class="due-stat-label">Due</div>
@@ -1154,7 +1111,7 @@
       </div>
       <div class="modal-actions">
         <button class="dlg-btn" id="dlgPaidClearBtn" type="button">Clear Paid</button>
-        <button class="dlg-btn primary" id="dlgPaidApplyBtn" type="button">Save Amount</button>
+        <button class="dlg-btn primary" id="dlgPaidDoneBtn" type="button">Save</button>
       </div>
     </div>
   </div>
@@ -1175,14 +1132,14 @@
     </div>
   </div>
 
-  <!-- Catalog Modal (Item names only, with inline editing) -->
+  <!-- Catalog Modal (Item names only, single Remove action) -->
   <div class="modal-backdrop" id="catalogModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
       <div class="modal-head">
         <div class="modal-title" id="catalogTitle">Item Catalog</div>
         <button class="dlg-btn" id="catalogCloseBtn" type="button">Close</button>
       </div>
-      <div class="modal-msg">Saved item names appear in the dropdown while typing—without setting any default price.</div>
+      <div class="modal-msg">Saved item names appear in the dropdown first when you tap an Item field.</div>
       <form class="inline-form" id="catalogForm">
         <input id="catalogNewInput" class="modal-input" type="text" placeholder="Add new item name..." required />
         <button class="dlg-btn primary" type="submit">Add</button>
@@ -1211,24 +1168,27 @@
         <button class="dlg-btn" id="restoreBtn" type="button">Restore</button>
         <input id="restoreFile" type="file" accept=".json,application/json" hidden />
       </div>
-      <input id="historySearchInput" class="modal-input" type="search" placeholder="Search saved bills..." style="margin-bottom:12px;" />
+      <input id="historySearchInput" class="modal-input" type="search" placeholder="Search saved bills..." style="margin-bottom:14px;" />
       <div class="list-stack" id="historyList"></div>
     </div>
   </div>
 
-  <!-- Save Bill dialog: send the image first, then save once -->
+  <!-- Save Bill Dialog -->
   <div class="modal-backdrop" id="saveDialog" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="saveDlgTitle">
       <div class="modal-head">
         <div class="modal-title" id="saveDlgTitle">Save bill</div>
         <button class="dlg-btn" id="saveDlgCloseBtn" type="button">Close</button>
       </div>
-      <div class="modal-msg">Choose how to send this bill. It is saved once, right after. Press Enter to share &amp; save.</div>
+      <div class="modal-msg">Choose how to send this bill. Press Enter to share &amp; save immediately.</div>
       <input id="saveDlgInput" class="modal-input" type="text" autocomplete="off" placeholder="Customer name (optional)" />
       <div class="modal-actions">
         <button class="dlg-btn" id="saveDlgOnlyBtn" type="button">Save only</button>
         <button class="dlg-btn" id="saveDlgDownloadBtn" type="button">Download image</button>
-        <button class="dlg-btn primary" id="saveDlgShareBtn" type="button">📤 Share image</button>
+        <button class="dlg-btn primary" id="saveDlgShareBtn" type="button">
+          <svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>Share image</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1252,7 +1212,7 @@
     const HISTORY_KEY = 'javadwala_bills_history_v2';
     const ARCHIVE_KEY = 'javadwala_archived_bills_v1';
     const TABS_KEY = 'javadwala_active_tabs_v2';
-    const BRAND_KEY = 'javadwala_show_brand_v1';
+    const ENTERPRISE_KEY = 'javadwala_show_enterprise_v1';
     const TAB_COUNT = 5;
     const MAX_ARCHIVES = 30;
     const TAP_MOVE_THRESHOLD = 8;
@@ -1267,9 +1227,10 @@
     const previewTotalEl = $('previewTotal');
     const previewForEl = $('previewFor');
     const previewDateTimeEl = $('previewDateTime');
-    const previewBrandWrapEl = $('previewBrandWrap');
-    const brandToggleInput = $('brandToggleInput');
-    const brandToggleLabel = $('brandToggleLabel');
+    const enterpriseToggleBtn = $('enterpriseToggleBtn');
+    const enterpriseToggleLabel = $('enterpriseToggleLabel');
+    const previewEnterpriseBlock = $('previewEnterpriseBlock');
+    const previewHeadEl = $('previewHead');
 
     let tabsState = [];
     let activeTabIdx = 0;
@@ -1278,15 +1239,36 @@
     let persistTimer = null;
     let bulkLoading = false;
     let catalogCache = null;
-    let editingCatalogName = null;
-    let showEnterpriseBrand = true;
+    let showEnterprise = true;
+
+    function loadEnterprisePref() {
+      try {
+        const stored = localStorage.getItem(ENTERPRISE_KEY);
+        if (stored === '0' || stored === 'false') showEnterprise = false;
+      } catch {}
+      applyEnterprisePref();
+    }
+
+    function applyEnterprisePref() {
+      enterpriseToggleBtn.setAttribute('aria-pressed', showEnterprise ? 'true' : 'false');
+      enterpriseToggleLabel.textContent = showEnterprise ? 'Enterprise: On' : 'Enterprise: Off';
+      previewEnterpriseBlock.hidden = !showEnterprise;
+      previewHeadEl.classList.toggle('no-enterprise', !showEnterprise);
+    }
+
+    enterpriseToggleBtn.addEventListener('click', () => {
+      showEnterprise = !showEnterprise;
+      try { localStorage.setItem(ENTERPRISE_KEY, showEnterprise ? '1' : '0'); } catch {}
+      applyEnterprisePref();
+      showToast(showEnterprise ? 'Javadwala Mandsaur shown on bill' : 'Javadwala Mandsaur hidden on bill');
+    });
 
     function showToast(msg) {
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     const NUM_FMT = new Intl.NumberFormat('en-IN', {
@@ -1331,48 +1313,21 @@
         .slice(0, 16);
     }
 
-    // --- Enterprise Name Toggle ("Javadwala" / "Mandsaur") ---
-    function loadBrandPreference() {
-      try {
-        const raw = localStorage.getItem(BRAND_KEY);
-        if (raw !== null) {
-          showEnterpriseBrand = JSON.parse(raw) !== false;
-        }
-      } catch {
-        showEnterpriseBrand = true;
-      }
-      applyBrandPreferenceUI();
-    }
-
-    function applyBrandPreferenceUI() {
-      brandToggleInput.checked = showEnterpriseBrand;
-      brandToggleLabel.textContent = showEnterpriseBrand ? 'Header: On' : 'Header: Off';
-      previewBrandWrapEl.hidden = !showEnterpriseBrand;
-      previewForEl.classList.toggle('no-brand', !showEnterpriseBrand);
-    }
-
-    brandToggleInput.addEventListener('change', () => {
-      showEnterpriseBrand = brandToggleInput.checked;
-      safeSet(BRAND_KEY, showEnterpriseBrand);
-      applyBrandPreferenceUI();
-      showToast(showEnterpriseBrand ? 'Javadwala header shown on bill' : 'Javadwala header hidden from bill');
-    });
-
     function createEmptyTabState() {
       return {
         customer: '',
         dateTime: currentLocalDateTimeStr(),
         privatePaid: '',
-        rows: [{ name: '', rawQty: '', rawPrice: '' }]
+        rows: [{ name: '', rawPrice: '', rawQty: '' }]
       };
     }
 
     function computeTabSum(tab) {
       if (!tab || !Array.isArray(tab.rows)) return 0;
       return tab.rows.reduce((acc, r) => {
-        const qty = Math.max(0, parseFloat(r.rawQty) || 0);
         const price = Math.max(0, parseFloat(r.rawPrice) || 0);
-        return acc + qty * price;
+        const qty = Math.max(0, parseFloat(r.rawQty) || 0);
+        return acc + price * qty;
       }, 0);
     }
 
@@ -1387,10 +1342,10 @@
             rows: Array.isArray(t.rows) && t.rows.length
               ? t.rows.map(r => ({
                   name: String(r.name || ''),
-                  rawQty: String(r.rawQty ?? ''),
-                  rawPrice: String(r.rawPrice ?? '')
+                  rawPrice: String(r.rawPrice ?? ''),
+                  rawQty: String(r.rawQty ?? '')
                 }))
-              : [{ name: '', rawQty: '', rawPrice: '' }]
+              : [{ name: '', rawPrice: '', rawQty: '' }]
           }));
           activeTabIdx = Math.min(TAB_COUNT - 1, Math.max(0, Number(raw.activeTabIdx) || 0));
           return;
@@ -1426,38 +1381,35 @@
     function syncCurrentDomToTabState() {
       const rows = Array.from(rowsEl.querySelectorAll('.row')).map(row => ({
         name: row.querySelector('.name').value,
-        rawQty: row.querySelector('.qty').value,
-        rawPrice: row.querySelector('.price').value
+        rawPrice: row.querySelector('.price').value,
+        rawQty: row.querySelector('.qty').value
       }));
       const prevTab = tabsState[activeTabIdx] || createEmptyTabState();
       tabsState[activeTabIdx] = {
         customer: customerInput.value,
         dateTime: prevTab.dateTime || currentLocalDateTimeStr(),
         privatePaid: prevTab.privatePaid || '',
-        rows: rows.length ? rows : [{ name: '', rawQty: '', rawPrice: '' }]
+        rows: rows.length ? rows : [{ name: '', rawPrice: '', rawQty: '' }]
       };
       schedulePersist();
     }
 
     function isBlankTab(tab) {
-      return !tab.customer.trim() && tab.rows.every(r => !r.name.trim() && r.rawQty === '' && r.rawPrice === '');
+      return !tab.customer.trim() && tab.rows.every(r => !r.name.trim() && r.rawPrice === '' && r.rawQty === '');
     }
-
     function touchBillClock() {
       const tab = tabsState[activeTabIdx];
       if (tab && isBlankTab(tab)) tab.dateTime = currentLocalDateTimeStr();
     }
 
-    // Updates the separate Paid / Due preview block live without inline inputs
-    function updatePaidDuePreviewBlock() {
+    function updatePaidDuePreview() {
       const tab = tabsState[activeTabIdx];
       const total = computeTabSum(tab);
       const paidVal = Math.max(0, parseFloat(tab && tab.privatePaid) || 0);
-      const dueVal = Math.max(0, total - paidVal);
-
-      $('pdPreviewTotal').textContent = `₹${fmt(total)}`;
-      $('pdPreviewPaid').textContent = `₹${fmt(paidVal)}`;
-      $('pdPreviewDue').textContent = `₹${fmt(dueVal)}`;
+      const due = Math.max(0, total - paidVal);
+      $('duePrevTotal').textContent = `₹${fmt(total)}`;
+      $('duePrevPaid').textContent = `₹${fmt(paidVal)}`;
+      $('duePrevDue').textContent = `₹${fmt(due)}`;
     }
 
     function renderTabsBar() {
@@ -1504,11 +1456,11 @@
       activeTabIdx = idx;
       const tab = tabsState[idx];
       customerInput.value = tab.customer || '';
-      const rows = tab.rows && tab.rows.length ? tab.rows : [{ name: '', rawQty: '', rawPrice: '' }];
+      const rows = tab.rows && tab.rows.length ? tab.rows : [{ name: '', rawPrice: '', rawQty: '' }];
       fillRows(rows);
       recalc(true);
       renderTabsBar();
-      updatePaidDuePreviewBlock();
+      updatePaidDuePreview();
       persistTabsToStorage();
     }
 
@@ -1540,7 +1492,7 @@
 
     customerInput.addEventListener('input', () => { touchBillClock(); recalc(); });
 
-    // --- Private Paid / Due Calculator Dialog (Modal-driven only to keep Qty -> Price Enter/Tab flow clean) ---
+    // --- Private Paid / Due Calculator Dialog ---
     function refreshPaidDueDialogValues() {
       const tab = tabsState[activeTabIdx];
       const grand = computeTabSum(tab);
@@ -1565,18 +1517,18 @@
 
     function closePaidDueModal() {
       $('paidDueModal').hidden = true;
-      updatePaidDuePreviewBlock();
+      updatePaidDuePreview();
       persistTabsToStorage();
     }
 
     $('paidDueBtn').addEventListener('click', openPaidDueModal);
+    $('paidDueCloseBtn').addEventListener('click', closePaidDueModal);
     $('dlgPaidDoneBtn').addEventListener('click', closePaidDueModal);
-    $('dlgPaidApplyBtn').addEventListener('click', closePaidDueModal);
     $('dlgPaidClearBtn').addEventListener('click', () => {
       $('dlgPaidInput').value = '';
       if (tabsState[activeTabIdx]) tabsState[activeTabIdx].privatePaid = '';
       refreshPaidDueDialogValues();
-      updatePaidDuePreviewBlock();
+      updatePaidDuePreview();
       persistTabsToStorage();
     });
     $('dlgPaidInput').addEventListener('input', () => {
@@ -1585,7 +1537,7 @@
         tabsState[activeTabIdx].privatePaid = $('dlgPaidInput').value;
       }
       refreshPaidDueDialogValues();
-      updatePaidDuePreviewBlock();
+      updatePaidDuePreview();
       schedulePersist();
     });
     $('dlgPaidInput').addEventListener('keydown', e => {
@@ -1595,7 +1547,7 @@
       }
     });
 
-    // --- Catalog (Item names only, with inline editing) ---
+    // --- Catalog (Item names only, Remove action only) ---
     function loadCatalog() {
       if (!catalogCache) {
         try {
@@ -1620,95 +1572,23 @@
       if (e.key === CATALOG_KEY) catalogCache = null;
     });
 
-    function commitCatalogRename(oldName, newRawName) {
-      const nextName = String(newRawName || '').trim();
-      editingCatalogName = null;
-      if (!nextName || nextName === oldName) {
-        renderCatalogModal();
-        return;
-      }
-      const updated = loadCatalog().map(item => (item === oldName ? nextName : item));
-      saveCatalog(updated);
-      renderCatalogModal();
-      showToast(`Renamed to "${nextName}"`);
-    }
-
     function renderCatalogModal() {
       const items = loadCatalog();
       const list = $('catalogList');
       list.innerHTML = '';
       if (!items.length) {
-        list.innerHTML = '<div style="font-size:13px;color:var(--muted);">No catalog items yet. Add item names above.</div>';
+        list.innerHTML = '<div style="font-size:13.5px;color:var(--muted);">No catalog items yet. Add item names above.</div>';
         return;
       }
       items.forEach(name => {
         const div = document.createElement('div');
         div.className = 'list-item';
-
-        if (editingCatalogName === name) {
-          div.innerHTML = `
-            <div class="list-item-main">
-              <input class="catalog-edit-input" type="text" value="${escapeHtml(name)}" aria-label="Rename item" />
-            </div>
-            <div class="list-btns">
-              <button class="dlg-btn primary" type="button" data-act="save-edit">Save</button>
-              <button class="dlg-btn" type="button" data-act="cancel-edit">Cancel</button>
-            </div>
-          `;
-          const editInp = div.querySelector('.catalog-edit-input');
-          div.querySelector('[data-act="save-edit"]').addEventListener('click', () => {
-            commitCatalogRename(name, editInp.value);
-          });
-          div.querySelector('[data-act="cancel-edit"]').addEventListener('click', () => {
-            editingCatalogName = null;
-            renderCatalogModal();
-          });
-          editInp.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              commitCatalogRename(name, editInp.value);
-            } else if (e.key === 'Escape') {
-              e.preventDefault();
-              e.stopPropagation();
-              editingCatalogName = null;
-              renderCatalogModal();
-            }
-          });
-          list.appendChild(div);
-          setTimeout(() => {
-            editInp.focus();
-            editInp.select();
-          }, 0);
-          return;
-        }
-
         div.innerHTML = `
-          <div class="list-item-main"><strong>${escapeHtml(name)}</strong></div>
+          <span><strong>${escapeHtml(name)}</strong></span>
           <div class="list-btns">
-            <button class="dlg-btn" type="button" data-act="use">+ Bill</button>
-            <button class="dlg-btn" type="button" data-act="edit">Edit</button>
             <button class="dlg-btn danger" type="button" data-act="del">Remove</button>
           </div>
         `;
-        div.querySelector('[data-act="use"]').addEventListener('click', () => {
-          const emptyRow = Array.from(rowsEl.querySelectorAll('.row')).find(r =>
-            !r.querySelector('.name').value.trim() &&
-            !r.querySelector('.qty').value &&
-            !r.querySelector('.price').value
-          );
-          if (emptyRow) {
-            emptyRow.querySelector('.name').value = name;
-            focusSafely(emptyRow.querySelector('.qty'));
-            recalc();
-          } else {
-            addRow(true, { name });
-          }
-          $('catalogModal').hidden = true;
-        });
-        div.querySelector('[data-act="edit"]').addEventListener('click', () => {
-          editingCatalogName = name;
-          renderCatalogModal();
-        });
         div.querySelector('[data-act="del"]').addEventListener('click', () => {
           saveCatalog(loadCatalog().filter(item => item !== name));
           renderCatalogModal();
@@ -1719,13 +1599,11 @@
 
     $('catalogBtn').addEventListener('click', () => {
       closeAllDropdowns();
-      editingCatalogName = null;
       renderCatalogModal();
       $('catalogModal').hidden = false;
       $('catalogNewInput').focus();
     });
     $('catalogCloseBtn').addEventListener('click', () => {
-      editingCatalogName = null;
       $('catalogModal').hidden = true;
     });
     $('catalogForm').addEventListener('submit', e => {
@@ -1806,7 +1684,7 @@
       const list = $('archiveList');
       list.innerHTML = '';
       if (!all.length) {
-        list.innerHTML = '<div style="font-size:13px;color:var(--muted);">No archived or unsaved bills yet.</div>';
+        list.innerHTML = '<div style="font-size:13.5px;color:var(--muted);">No archived or unsaved bills yet.</div>';
         return;
       }
 
@@ -1926,11 +1804,11 @@
       const list = $('historyList');
       list.innerHTML = '';
       if (!all.length) {
-        list.innerHTML = '<div style="font-size:13px;color:var(--muted);">No saved bills yet.</div>';
+        list.innerHTML = '<div style="font-size:13.5px;color:var(--muted);">No saved bills yet.</div>';
         return;
       }
       if (!filtered.length) {
-        list.innerHTML = '<div style="font-size:13px;color:var(--muted);">No bills match your search.</div>';
+        list.innerHTML = '<div style="font-size:13.5px;color:var(--muted);">No bills match your search.</div>';
         return;
       }
 
@@ -1968,7 +1846,7 @@
       });
     }
 
-    // --- Export & Backup ---
+    // --- Export & Backup (Qty before Price in CSV) ---
     function dateStamp() {
       const d = new Date();
       const p = n => String(n).padStart(2, '0');
@@ -1998,7 +1876,7 @@
       const lines = ['Date,Customer,Items,Total'];
       all.forEach(b => {
         const items = (b.items || [])
-          .map(it => `${it.name || '-'} ${fmt(it.qty)} x ${fmt(it.price)}`)
+          .map(it => `${it.name || '-'} (${fmt(it.qty)} x ${fmt(it.price)})`)
           .join('; ');
         const when = String(b.dateTime || b.savedAt || '').replace('T', ' ').slice(0, 16);
         lines.push([
@@ -2008,8 +1886,7 @@
           Math.round((Number(b.sum) || 0) * 10000) / 10000
         ].join(','));
       });
-      const prefix = showEnterpriseBrand ? 'Javadwala_Bills' : 'Bills';
-      downloadTextFile('\uFEFF' + lines.join('\r\n'), `${prefix}_${dateStamp()}.csv`, 'text/csv;charset=utf-8');
+      downloadTextFile('\uFEFF' + lines.join('\r\n'), `Javadwala_Bills_${dateStamp()}.csv`, 'text/csv;charset=utf-8');
       showToast(`Exported ${all.length} bill${all.length === 1 ? '' : 's'}`);
     }
 
@@ -2022,8 +1899,7 @@
         archives: loadArchives(),
         catalog: loadCatalog()
       };
-      const prefix = showEnterpriseBrand ? 'Javadwala_Backup' : 'Billing_Backup';
-      downloadTextFile(JSON.stringify(payload), `${prefix}_${dateStamp()}.json`, 'application/json');
+      downloadTextFile(JSON.stringify(payload), `Javadwala_Backup_${dateStamp()}.json`, 'application/json');
       showToast('Backup file downloaded');
     }
 
@@ -2036,10 +1912,10 @@
         sum: Number(b.sum) || 0,
         items: b.items.filter(i => i && typeof i === 'object').map(i => ({
           name: String(i.name || ''),
-          rawQty: String(i.rawQty ?? ''),
           rawPrice: String(i.rawPrice ?? ''),
-          qty: Number(i.qty) || 0,
+          rawQty: String(i.rawQty ?? ''),
           price: Number(i.price) || 0,
+          qty: Number(i.qty) || 0,
           sub: Number(i.sub) || 0
         }))
       };
@@ -2156,12 +2032,7 @@
       $(id).addEventListener('click', e => {
         if (e.target === $(id)) {
           if (id === 'paidDueModal') closePaidDueModal();
-          else if (id === 'catalogModal') {
-            editingCatalogName = null;
-            $(id).hidden = true;
-          } else {
-            $(id).hidden = true;
-          }
+          else $(id).hidden = true;
         }
       });
     });
@@ -2169,10 +2040,7 @@
       if (e.key === 'Escape') {
         if (!$('paidDueModal').hidden) closePaidDueModal();
         $('customerDialog').hidden = true;
-        if (!$('catalogModal').hidden) {
-          editingCatalogName = null;
-          $('catalogModal').hidden = true;
-        }
+        $('catalogModal').hidden = true;
         $('historyModal').hidden = true;
         $('archiveModal').hidden = true;
         $('saveDialog').hidden = true;
@@ -2186,7 +2054,7 @@
       }
     });
 
-    // --- Calculation, Tabs Sync & Preview (QTY before PRICE) ---
+    // --- Calculation, Tabs Sync & Live Preview (QTY before PRICE) ---
     function recalc(skipTabSync = false) {
       if (bulkLoading) return;
       let sum = 0;
@@ -2236,20 +2104,21 @@
       if (!skipTabSync) {
         syncCurrentDomToTabState();
         renderTabsBar();
-        updatePaidDuePreviewBlock();
       }
+      updatePaidDuePreview();
     }
 
-    // --- Canvas Image Export & Share (QTY before PRICE, respects Enterprise Name toggle) ---
+    // --- Canvas Image Export & Share (QTY before PRICE + Enterprise Toggle) ---
     function renderBillCanvas() {
       const { customer, dateTime, items, sum } = getBillData();
       const displayDate = formatDisplayDateTime(dateTime);
       const scale = 2;
       const width = 460;
       const rowH = 26;
-      const baseTop = showEnterpriseBrand ? 195 : 172;
-      const extraCustomerH = customer ? 18 : 0;
-      const height = baseTop + extraCustomerH + Math.max(1, items.length) * rowH;
+      const topBlockH = showEnterprise ? 56 : 36;
+      const extraCustomerH = customer ? 20 : 0;
+      const headerBottom = topBlockH + 14 + extraCustomerH;
+      const height = headerBottom + 125 + Math.max(1, items.length) * rowH;
 
       const canvas = document.createElement('canvas');
       canvas.width = width * scale;
@@ -2260,55 +2129,44 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
 
-      let headerBottom = 66;
-
-      if (showEnterpriseBrand) {
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      if (showEnterprise) {
+        ctx.fillStyle = '#0f294a';
+        ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillText('JAVADWALA', 24, 38);
 
         ctx.fillStyle = '#64748b';
-        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillText('Mandsaur', 24, 56);
 
         if (displayDate) {
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#1e3a8a';
-          ctx.font = '700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+          ctx.fillStyle = '#0f294a';
+          ctx.font = '800 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillText('BILL', width - 24, 36);
           ctx.fillStyle = '#64748b';
-          ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+          ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillText(displayDate, width - 24, 54);
           ctx.textAlign = 'left';
         }
-
-        headerBottom = 70;
-        if (customer) {
-          ctx.fillStyle = '#0f172a';
-          ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-          ctx.fillText(fitText(ctx, `For: ${customer}`, width - 48), 24, 75);
-          headerBottom = 88;
-        }
       } else {
-        ctx.fillStyle = '#1e3a8a';
-        ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-        ctx.fillText('BILL', 24, 38);
+        ctx.fillStyle = '#0f294a';
+        ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('BILL', 24, 36);
 
         if (displayDate) {
           ctx.textAlign = 'right';
           ctx.fillStyle = '#64748b';
-          ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-          ctx.fillText(displayDate, width - 24, 38);
+          ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(displayDate, width - 24, 36);
           ctx.textAlign = 'left';
         }
+      }
 
-        headerBottom = 50;
-        if (customer) {
-          ctx.fillStyle = '#0f172a';
-          ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-          ctx.fillText(fitText(ctx, `For: ${customer}`, width - 48), 24, 58);
-          headerBottom = 70;
-        }
+      if (customer) {
+        const custY = showEnterprise ? 76 : 56;
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(fitText(ctx, `For: ${customer}`, width - 48), 24, custY);
       }
 
       ctx.strokeStyle = '#cbd5e1';
@@ -2320,12 +2178,12 @@
 
       let y = headerBottom + 20;
       ctx.fillStyle = '#64748b';
-      ctx.font = '700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.font = '700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText('#', 24, y);
       ctx.fillText('ITEM', 48, y);
       ctx.textAlign = 'right';
-      ctx.fillText('QTY', width - 170, y);
-      ctx.fillText('PRICE', width - 102, y);
+      ctx.fillText('QTY', width - 175, y);
+      ctx.fillText('PRICE', width - 105, y);
       ctx.fillText('SUBTOTAL', width - 24, y);
       ctx.textAlign = 'left';
 
@@ -2335,7 +2193,7 @@
       ctx.stroke();
 
       y += 26;
-      ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
 
       if (items.length === 0) {
         ctx.fillStyle = '#94a3b8';
@@ -2350,17 +2208,16 @@
           ctx.fillText(String(idx + 1), 24, y);
 
           const qtyStr = it.rawQty !== '' ? fmt(it.qty) : '—';
-          const priceStr = it.rawPrice !== '' ? fmt(it.price) : '—';
           ctx.fillStyle = '#0f172a';
-          ctx.fillText(fitText(ctx, it.name || '—', (width - 170) - 48 - ctx.measureText(qtyStr).width - 14), 48, y);
+          ctx.fillText(fitText(ctx, it.name || '—', (width - 175) - 48 - ctx.measureText(qtyStr).width - 14), 48, y);
 
           ctx.textAlign = 'right';
-          ctx.fillText(qtyStr, width - 170, y);
-          ctx.fillText(priceStr, width - 102, y);
+          ctx.fillText(qtyStr, width - 175, y);
+          ctx.fillText(it.rawPrice !== '' ? fmt(it.price) : '—', width - 105, y);
           ctx.fillText(fmt(it.sub), width - 24, y);
           ctx.textAlign = 'left';
 
-          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeStyle = '#f1f5f9';
           ctx.beginPath();
           ctx.moveTo(24, y + 8);
           ctx.lineTo(width - 24, y + 8);
@@ -2371,7 +2228,7 @@
       }
 
       y += 6;
-      ctx.strokeStyle = '#0f172a';
+      ctx.strokeStyle = '#0f294a';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(24, y);
@@ -2379,11 +2236,11 @@
       ctx.stroke();
 
       y += 24;
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.fillStyle = '#0f294a';
+      ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.fillText('GRAND TOTAL', 24, y);
       ctx.textAlign = 'right';
-      ctx.font = '700 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.font = '700 16px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.fillText(`₹${fmt(sum)}`, width - 24, y);
 
       return canvas;
@@ -2402,18 +2259,11 @@
 
     function imageFilename() {
       const cust = customerInput.value.trim().replace(/[^\w\-]+/g, '_');
-      const brandPrefix = showEnterpriseBrand ? 'Javadwala' : 'Bill';
-      return cust ? `${brandPrefix}_${cust}.png` : `${brandPrefix}.png`;
-    }
-
-    async function fontsReady() {
-      if (document.fonts && document.fonts.status !== 'loaded') {
-        try { await document.fonts.ready; } catch {}
-      }
+      const prefix = showEnterprise ? 'Javadwala' : 'Bill';
+      return cust ? `${prefix}_${cust}.png` : `${prefix}.png`;
     }
 
     async function downloadImageNow() {
-      await fontsReady();
       const canvas = renderBillCanvas();
       const link = document.createElement('a');
       link.href = canvas.toDataURL('image/png');
@@ -2422,13 +2272,12 @@
     }
 
     async function shareImageNow() {
-      await fontsReady();
       const canvas = renderBillCanvas();
       const filename = imageFilename();
-      const shareText = showEnterpriseBrand ? 'Bill from Javadwala, Mandsaur' : 'Bill';
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!blob) { await downloadImageNow(); return true; }
       const file = new File([blob], filename, { type: 'image/png' });
+      const shareText = showEnterprise ? 'Bill from Javadwala, Mandsaur' : 'Bill';
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
@@ -2458,9 +2307,15 @@
       rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
         dd.hidden = true;
       });
+      rowsEl.querySelectorAll('.name').forEach(inp => {
+        if (loadCatalog().length > 0) {
+          inp.readOnly = true;
+          inp.setAttribute('inputmode', 'none');
+        }
+      });
     }
 
-    // --- Row Management (Magna Carta Keyboard Flow: Qty -> Price -> Next Row Qty) ---
+    // --- Row Management: Two-tap Item dropdown first, then Qty -> Price -> Next Row Qty ---
     function addRow(focusQty = false, preset = null, skipTabSync = false) {
       const row = document.createElement('div');
       row.className = 'row';
@@ -2473,7 +2328,7 @@
         <input class="qty" type="text" inputmode="decimal" placeholder="0" value="${preset && preset.rawQty !== undefined ? escapeHtml(preset.rawQty) : ''}" />
         <input class="price" type="text" inputmode="decimal" placeholder="0" value="${preset && preset.rawPrice !== undefined ? escapeHtml(preset.rawPrice) : ''}" />
         <div class="subtotal zero">0</div>
-        <button class="del" type="button" tabindex="-1" title="Remove">&times;</button>
+        <button class="del" type="button" title="Remove">&times;</button>
       `;
 
       const nameInput = row.querySelector('.name');
@@ -2483,49 +2338,43 @@
       const delBtn = row.querySelector('.del');
 
       let highlightedIdx = -1;
-      let typingUnlocked = false;
-      let dropdownOpenedAt = 0;
 
-      function lockForDropdownFirst() {
-        typingUnlocked = false;
-        const hasCatalog = loadCatalog().length > 0;
-        nameInput.readOnly = hasCatalog;
-        nameInput.inputMode = hasCatalog ? 'none' : 'text';
+      function setDropdownOnlyMode() {
+        if (loadCatalog().length > 0) {
+          nameInput.readOnly = true;
+          nameInput.setAttribute('inputmode', 'none');
+        } else {
+          nameInput.readOnly = false;
+          nameInput.setAttribute('inputmode', 'text');
+        }
       }
 
-      function unlockForTyping(selectAll = false) {
-        typingUnlocked = true;
+      function unlockKeyboardMode() {
         nameInput.readOnly = false;
-        nameInput.inputMode = 'text';
-        if (document.activeElement !== nameInput) {
-          nameInput.focus();
-        }
-        if (selectAll && nameInput.value) {
-          nameInput.select();
-        }
+        nameInput.setAttribute('inputmode', 'text');
+        nameInput.focus();
       }
 
-      // Initialize in dropdown-first mode whenever catalog has items
-      lockForDropdownFirst();
+      setDropdownOnlyMode();
 
       function applyCatalogChoice(item) {
         touchBillClock();
         nameInput.value = item;
         dropdownEl.hidden = true;
         highlightedIdx = -1;
-        lockForDropdownFirst();
+        setDropdownOnlyMode();
         recalc();
         focusSafely(qtyInput);
       }
 
-      function renderDropdown(forceShowAll = false) {
+      function renderDropdown(showAll = false) {
         const allItems = loadCatalog();
         if (!allItems.length) {
           dropdownEl.hidden = true;
           highlightedIdx = -1;
           return;
         }
-        const q = forceShowAll ? '' : nameInput.value.trim().toLowerCase();
+        const q = showAll ? '' : nameInput.value.trim().toLowerCase();
         const matches = q
           ? allItems.filter(it => it.toLowerCase().includes(q))
           : allItems;
@@ -2536,7 +2385,6 @@
         matches.forEach(item => {
           const opt = document.createElement('button');
           opt.type = 'button';
-          opt.tabIndex = -1;
           opt.className = 'catalog-opt';
           opt.textContent = item;
 
@@ -2574,27 +2422,30 @@
           dropdownEl.appendChild(opt);
         });
 
-        // Explicit second-tap / custom typing action inside dropdown
-        const customOpt = document.createElement('button');
-        customOpt.type = 'button';
-        customOpt.tabIndex = -1;
-        customOpt.className = 'catalog-opt custom-type-opt';
-        customOpt.textContent = typingUnlocked ? 'Typing custom item…' : '⌨ Tap again to type custom name…';
-        customOpt.addEventListener('pointerdown', e => {
-          e.preventDefault();
-          unlockForTyping(true);
-          renderDropdown(false);
-        });
-        dropdownEl.appendChild(customOpt);
-
-        if (dropdownEl.hidden) {
-          dropdownOpenedAt = performance.now();
+        if (nameInput.readOnly) {
+          const typeOpt = document.createElement('button');
+          typeOpt.type = 'button';
+          typeOpt.className = 'catalog-opt type-hint';
+          typeOpt.textContent = '⌨ Tap again to type custom name…';
+          typeOpt.addEventListener('pointerup', e => {
+            e.preventDefault();
+            unlockKeyboardMode();
+            renderDropdown(false);
+          });
+          typeOpt.addEventListener('click', e => {
+            if (e.detail === 0) {
+              unlockKeyboardMode();
+              renderDropdown(false);
+            }
+          });
+          dropdownEl.appendChild(typeOpt);
         }
-        dropdownEl.hidden = false;
+
+        dropdownEl.hidden = dropdownEl.children.length === 0;
       }
 
       function updateDropdownHighlight() {
-        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt:not(.custom-type-opt)'));
+        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt:not(.type-hint)'));
         opts.forEach((opt, i) => {
           opt.classList.toggle('active', i === highlightedIdx);
         });
@@ -2603,60 +2454,45 @@
         }
       }
 
-      // First tap opens catalog dropdown without keyboard; second tap unlocks keyboard
+      // First tap: show catalog dropdown without keyboard; Second tap: open keyboard
       nameInput.addEventListener('pointerdown', () => {
-        const allItems = loadCatalog();
-        if (!allItems.length) {
-          unlockForTyping(false);
+        rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
+          if (dd !== dropdownEl) dd.hidden = true;
+        });
+        rowsEl.querySelectorAll('.name').forEach(inp => {
+          if (inp !== nameInput && loadCatalog().length > 0) {
+            inp.readOnly = true;
+            inp.setAttribute('inputmode', 'none');
+          }
+        });
+
+        if (loadCatalog().length === 0) {
+          unlockKeyboardMode();
           return;
         }
-        if (!typingUnlocked) {
-          if (!dropdownEl.hidden) {
-            // Second tap on the same item cell -> open keyboard
-            unlockForTyping(true);
-            renderDropdown(false);
-          } else {
-            // First tap -> keep readOnly so mobile OS keyboard stays hidden
-            lockForDropdownFirst();
-          }
-        }
-      });
 
-      nameInput.addEventListener('click', () => {
-        const allItems = loadCatalog();
-        if (!allItems.length) return;
-        // Handle second tap/click if dropdown was already open before this interaction
-        if (!typingUnlocked && !dropdownEl.hidden && (performance.now() - dropdownOpenedAt) > 120) {
-          unlockForTyping(true);
+        if (dropdownEl.hidden) {
+          setDropdownOnlyMode();
+          renderDropdown(true);
+        } else if (nameInput.readOnly) {
+          unlockKeyboardMode();
           renderDropdown(false);
         }
       });
 
       nameInput.addEventListener('focus', () => {
-        rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
-          if (dd !== dropdownEl) dd.hidden = true;
-        });
-        const allItems = loadCatalog();
-        if (!allItems.length) {
-          unlockForTyping(false);
-          return;
+        if (loadCatalog().length > 0 && dropdownEl.hidden) {
+          setDropdownOnlyMode();
+          renderDropdown(true);
         }
-        // If focused via keyboard Tab (not pointer), allow immediate typing while showing dropdown
-        if (!typingUnlocked && nameInput.matches(':focus-visible')) {
-          unlockForTyping(true);
-          renderDropdown(false);
-          return;
-        }
-        renderDropdown(!typingUnlocked);
       });
 
       nameInput.addEventListener('blur', () => {
-        // Reset back to dropdown-first mode on blur so the next tap shows catalog first
         setTimeout(() => {
           if (document.activeElement !== nameInput) {
-            lockForDropdownFirst();
+            setDropdownOnlyMode();
           }
-        }, 0);
+        }, 120);
       });
 
       nameInput.addEventListener('input', () => {
@@ -2666,12 +2502,7 @@
       });
 
       nameInput.addEventListener('keydown', e => {
-        // If desktop user starts typing a printable character while readOnly, unlock immediately
-        if (!typingUnlocked && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          unlockForTyping(false);
-        }
-
-        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt:not(.custom-type-opt)'));
+        const opts = Array.from(dropdownEl.querySelectorAll('.catalog-opt:not(.type-hint)'));
         if (!dropdownEl.hidden && opts.length) {
           if (e.key === 'ArrowDown') {
             e.preventDefault();
@@ -2699,10 +2530,15 @@
           }
         }
 
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && nameInput.readOnly) {
+          unlockKeyboardMode();
+        }
+
         if (e.key === 'Enter') {
           e.preventDefault();
           e.stopPropagation();
           dropdownEl.hidden = true;
+          setDropdownOnlyMode();
           focusSafely(qtyInput);
         }
       });
@@ -2749,6 +2585,7 @@
           nameInput.value = '';
           qtyInput.value = '';
           priceInput.value = '';
+          setDropdownOnlyMode();
           recalc();
         } else {
           row.remove();
@@ -2762,7 +2599,7 @@
       return row;
     }
 
-    // --- Save Bill: share / download first, then save exactly once ---
+    // --- Save Bill: share / download first, then save once ---
     let saveBusy = false;
     function openSaveDialog() {
       closeAllDropdowns();
@@ -2774,6 +2611,7 @@
       $('saveDlgInput').value = customerInput.value.trim();
       $('saveDialog').hidden = false;
       $('saveDlgInput').focus();
+      $('saveDlgInput').select();
     }
     async function runSaveFlow(mode) {
       if (saveBusy) return;
@@ -2794,16 +2632,16 @@
         saveBusy = false;
       }
     }
+    $('saveDlgShareBtn').addEventListener('click', () => runSaveFlow('share'));
+    $('saveDlgDownloadBtn').addEventListener('click', () => runSaveFlow('download'));
+    $('saveDlgOnlyBtn').addEventListener('click', () => runSaveFlow('only'));
+    $('saveDlgCloseBtn').addEventListener('click', () => { $('saveDialog').hidden = true; });
     $('saveDlgInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
         runSaveFlow('share');
       }
     });
-    $('saveDlgShareBtn').addEventListener('click', () => runSaveFlow('share'));
-    $('saveDlgDownloadBtn').addEventListener('click', () => runSaveFlow('download'));
-    $('saveDlgOnlyBtn').addEventListener('click', () => runSaveFlow('only'));
-    $('saveDlgCloseBtn').addEventListener('click', () => { $('saveDialog').hidden = true; });
 
     $('addBtn').addEventListener('click', () => {
       closeAllDropdowns();
@@ -2817,7 +2655,7 @@
     $('saveBottomBtn').addEventListener('click', openSaveDialog);
 
     // Init
-    loadBrandPreference();
+    loadEnterprisePref();
     saveCatalog(loadCatalog());
     saveHistory(loadHistory());
     saveArchives(loadArchives());
