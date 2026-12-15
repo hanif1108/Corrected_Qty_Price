@@ -19,6 +19,8 @@
       --navy-tint: #dbe6f5;
       --line: #e5e9f0;
       --danger: #b91c1c;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
@@ -47,7 +49,7 @@
       user-select: none;
     }
 
-    /* Static Header (scrolls naturally, no sticky bar) */
+    /* Static Header */
     .topbar {
       position: static;
       background: var(--bg);
@@ -131,7 +133,7 @@
       transform: translateX(13px);
     }
 
-    /* Embedded Action Strip (blends directly into #f7f8fa background) */
+    /* Embedded Action Strip */
     .top-actions {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -327,6 +329,10 @@
       background: var(--surface);
       box-shadow: 0 0 0 2px var(--navy);
     }
+    .row input.name[readonly]:focus {
+      background: var(--surface-soft);
+      box-shadow: none;
+    }
 
     .name {
       font-family: var(--sans);
@@ -380,9 +386,9 @@
       position: absolute;
       left: 0;
       top: calc(100% + 6px);
-      min-width: 220px;
+      min-width: 230px;
       width: 100%;
-      max-height: 230px;
+      max-height: 240px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       z-index: 40;
@@ -393,7 +399,10 @@
     }
     .catalog-dropdown[hidden] { display: none; }
     .catalog-opt {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       width: 100%;
       min-height: 40px;
       border: 0;
@@ -405,9 +414,16 @@
       font-family: var(--sans);
       font-size: 14.5px;
       font-weight: 600;
-      white-space: nowrap;
+    }
+    .catalog-opt-text {
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .catalog-opt-star {
+      color: var(--gold);
+      font-size: 13px;
+      flex-shrink: 0;
     }
     .catalog-opt:hover,
     .catalog-opt.active {
@@ -642,7 +658,7 @@
       color: var(--navy);
     }
 
-    /* Primary Export & Save Buttons (All Unified Navy Blue) */
+    /* Primary Export & Save Buttons */
     .img-actions {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -842,6 +858,45 @@
       color: var(--danger);
     }
 
+    /* Favorite Star Button in Catalog */
+    .fav-btn {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--subtle);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s, color .15s;
+    }
+    .fav-btn:hover {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .fav-btn.is-fav {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .cat-item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cat-item-title {
+      font-weight: 650;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     /* Private Paid / Due Dialog Stack */
     .due-stack {
       display: flex;
@@ -887,7 +942,7 @@
     }
     .list-item {
       border-radius: 14px;
-      padding: 11px 14px;
+      padding: 10px 12px;
       background: var(--surface-soft);
       display: flex;
       align-items: center;
@@ -1049,7 +1104,7 @@
       </div>
     </div>
 
-    <!-- Separate Private Paid / Due Preview Block (Display-Only, Edits via Modal) -->
+    <!-- Separate Private Paid / Due Preview Block -->
     <section class="due-preview-card" aria-label="Paid and due summary">
       <div class="due-preview-head">
         <span class="due-preview-title">Paid / Due Summary (Private)</span>
@@ -1071,7 +1126,7 @@
       </div>
     </section>
 
-    <!-- Primary Export & Save Buttons (All Unified Navy Blue) -->
+    <!-- Primary Export & Save Buttons -->
     <div class="img-actions">
       <button class="img-btn" id="downloadImgBtn" type="button">Download Image</button>
       <button class="img-btn" id="shareImgBtn" type="button">
@@ -1132,14 +1187,14 @@
     </div>
   </div>
 
-  <!-- Catalog Modal (Item names only, single Remove action) -->
+  <!-- Catalog Modal (Star Favorites + Recency Queue + Remove) -->
   <div class="modal-backdrop" id="catalogModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
       <div class="modal-head">
         <div class="modal-title" id="catalogTitle">Item Catalog</div>
         <button class="dlg-btn" id="catalogCloseBtn" type="button">Close</button>
       </div>
-      <div class="modal-msg">Saved item names appear in the dropdown first when you tap an Item field.</div>
+      <div class="modal-msg">Starred favorites stay pinned at the top, followed by most recently selected items.</div>
       <form class="inline-form" id="catalogForm">
         <input id="catalogNewInput" class="modal-input" type="text" placeholder="Add new item name..." required />
         <button class="dlg-btn primary" type="submit">Add</button>
@@ -1148,7 +1203,7 @@
     </div>
   </div>
 
-  <!-- History Modal (Explicitly Saved Bills) -->
+  <!-- History Modal -->
   <div class="modal-backdrop" id="historyModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
       <div class="modal-head">
@@ -1193,7 +1248,7 @@
     </div>
   </div>
 
-  <!-- Archived / Unsaved Bills Modal (Auto-saved on Reset) -->
+  <!-- Archived / Unsaved Bills Modal -->
   <div class="modal-backdrop" id="archiveModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
       <div class="modal-head">
@@ -1547,25 +1602,83 @@
       }
     });
 
-    // --- Catalog (Item names only, Remove action only) ---
-    function loadCatalog() {
+    // --- Catalog with Favorites (Starred) + Recency Queue (MRU) ---
+    function normalizeCatalogList(raw) {
+      if (!Array.isArray(raw)) return [];
+      const seen = new Set();
+      const out = [];
+      raw.forEach((entry) => {
+        if (typeof entry === 'string') {
+          const name = entry.trim();
+          if (name && !seen.has(name.toLowerCase())) {
+            seen.add(name.toLowerCase());
+            out.push({ name, fav: false, lastUsed: 0 });
+          }
+        } else if (entry && typeof entry === 'object' && entry.name) {
+          const name = String(entry.name).trim();
+          if (name && !seen.has(name.toLowerCase())) {
+            seen.add(name.toLowerCase());
+            out.push({
+              name,
+              fav: Boolean(entry.fav),
+              lastUsed: Number(entry.lastUsed) || 0
+            });
+          }
+        }
+      });
+      return sortCatalogEntries(out);
+    }
+
+    function sortCatalogEntries(entries) {
+      return entries.slice().sort((a, b) => {
+        if (a.fav !== b.fav) return a.fav ? -1 : 1;
+        if (b.lastUsed !== a.lastUsed) return b.lastUsed - a.lastUsed;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function loadCatalogEntries() {
       if (!catalogCache) {
         try {
           const parsed = JSON.parse(localStorage.getItem(CATALOG_KEY) || '[]');
-          catalogCache = Array.isArray(parsed) ? parsed : [];
+          catalogCache = normalizeCatalogList(parsed);
         } catch {
           catalogCache = [];
         }
       }
-      return catalogCache.slice();
+      return catalogCache.map(item => ({ ...item }));
     }
 
-    function saveCatalog(items) {
-      const unique = Array.from(new Set(items.map(s => String(s).trim()).filter(Boolean)))
-        .sort((a, b) => a.localeCompare(b));
-      catalogCache = unique;
-      safeSet(CATALOG_KEY, unique);
-      $('catalogCount').textContent = String(unique.length);
+    function saveCatalogEntries(entries) {
+      const normalized = normalizeCatalogList(entries);
+      catalogCache = normalized;
+      safeSet(CATALOG_KEY, normalized);
+      $('catalogCount').textContent = String(normalized.length);
+    }
+
+    // Moves selected item to the front of its group (starred or unstarred)
+    function bumpCatalogUsage(itemName) {
+      const clean = String(itemName || '').trim();
+      if (!clean) return;
+      const entries = loadCatalogEntries();
+      const idx = entries.findIndex(e => e.name.toLowerCase() === clean.toLowerCase());
+      const now = Date.now();
+      if (idx !== -1) {
+        entries[idx].lastUsed = now;
+      } else {
+        entries.unshift({ name: clean, fav: false, lastUsed: now });
+      }
+      saveCatalogEntries(entries);
+    }
+
+    function toggleCatalogFavorite(itemName) {
+      const entries = loadCatalogEntries();
+      const idx = entries.findIndex(e => e.name === itemName);
+      if (idx !== -1) {
+        entries[idx].fav = !entries[idx].fav;
+        saveCatalogEntries(entries);
+        renderCatalogModal();
+      }
     }
 
     window.addEventListener('storage', e => {
@@ -1573,24 +1686,30 @@
     });
 
     function renderCatalogModal() {
-      const items = loadCatalog();
+      const entries = loadCatalogEntries();
       const list = $('catalogList');
       list.innerHTML = '';
-      if (!items.length) {
+      if (!entries.length) {
         list.innerHTML = '<div style="font-size:13.5px;color:var(--muted);">No catalog items yet. Add item names above.</div>';
         return;
       }
-      items.forEach(name => {
+      entries.forEach(entry => {
         const div = document.createElement('div');
         div.className = 'list-item';
         div.innerHTML = `
-          <span><strong>${escapeHtml(name)}</strong></span>
+          <div class="cat-item-main">
+            <button class="fav-btn ${entry.fav ? 'is-fav' : ''}" type="button" data-act="fav" title="${entry.fav ? 'Unfavorite' : 'Pin to top as favorite'}" aria-label="${entry.fav ? 'Unfavorite' : 'Pin to top as favorite'}">${entry.fav ? '★' : '☆'}</button>
+            <span class="cat-item-title">${escapeHtml(entry.name)}</span>
+          </div>
           <div class="list-btns">
             <button class="dlg-btn danger" type="button" data-act="del">Remove</button>
           </div>
         `;
+        div.querySelector('[data-act="fav"]').addEventListener('click', () => {
+          toggleCatalogFavorite(entry.name);
+        });
         div.querySelector('[data-act="del"]').addEventListener('click', () => {
-          saveCatalog(loadCatalog().filter(item => item !== name));
+          saveCatalogEntries(loadCatalogEntries().filter(item => item.name !== entry.name));
           renderCatalogModal();
         });
         list.appendChild(div);
@@ -1610,9 +1729,14 @@
       e.preventDefault();
       const val = $('catalogNewInput').value.trim();
       if (!val) return;
-      const list = loadCatalog();
-      list.push(val);
-      saveCatalog(list);
+      const entries = loadCatalogEntries();
+      const existing = entries.find(item => item.name.toLowerCase() === val.toLowerCase());
+      if (existing) {
+        existing.lastUsed = Date.now();
+      } else {
+        entries.unshift({ name: val, fav: false, lastUsed: Date.now() });
+      }
+      saveCatalogEntries(entries);
       $('catalogNewInput').value = '';
       renderCatalogModal();
     });
@@ -1774,11 +1898,15 @@
         showToast('Already saved, no duplicate added');
         return;
       }
-      const catalog = loadCatalog();
+      const entries = loadCatalogEntries();
+      const existingNames = new Set(entries.map(e => e.name.toLowerCase()));
       data.items.forEach(it => {
-        if (it.name && !catalog.includes(it.name)) catalog.push(it.name);
+        if (it.name && !existingNames.has(it.name.toLowerCase())) {
+          entries.push({ name: it.name, fav: false, lastUsed: Date.now() });
+          existingNames.add(it.name.toLowerCase());
+        }
       });
-      saveCatalog(catalog);
+      saveCatalogEntries(entries);
 
       const history = loadHistory();
       history.unshift({
@@ -1846,7 +1974,7 @@
       });
     }
 
-    // --- Export & Backup (Qty before Price in CSV) ---
+    // --- Export & Backup ---
     function dateStamp() {
       const d = new Date();
       const p = n => String(n).padStart(2, '0');
@@ -1897,7 +2025,7 @@
         exportedAt: new Date().toISOString(),
         history: loadHistory(),
         archives: loadArchives(),
-        catalog: loadCatalog()
+        catalog: loadCatalogEntries()
       };
       downloadTextFile(JSON.stringify(payload), `Javadwala_Backup_${dateStamp()}.json`, 'application/json');
       showToast('Backup file downloaded');
@@ -1937,7 +2065,7 @@
         a.list.sort((x, y) => String(y.archivedAt || '').localeCompare(String(x.archivedAt || '')));
         saveHistory(h.list);
         saveArchives(a.list);
-        if (Array.isArray(data.catalog)) saveCatalog(loadCatalog().concat(data.catalog));
+        if (Array.isArray(data.catalog)) saveCatalogEntries(loadCatalogEntries().concat(data.catalog));
         renderHistoryModal();
         showToast(`Restored ${h.added} bill${h.added === 1 ? '' : 's'}`);
       } catch {
@@ -1963,7 +2091,7 @@
     $('historyCloseBtn').addEventListener('click', () => { $('historyModal').hidden = true; });
     $('historySearchInput').addEventListener('input', renderHistoryModal);
 
-    // --- Customer Prompt Dialog (for Reset, Download, Share) ---
+    // --- Customer Prompt Dialog ---
     function openCustomerDialog(mode) {
       closeAllDropdowns();
       pendingDialogAction = mode;
@@ -2054,7 +2182,7 @@
       }
     });
 
-    // --- Calculation, Tabs Sync & Live Preview (QTY before PRICE) ---
+    // --- Calculation, Tabs Sync & Live Preview ---
     function recalc(skipTabSync = false) {
       if (bulkLoading) return;
       let sum = 0;
@@ -2108,7 +2236,7 @@
       updatePaidDuePreview();
     }
 
-    // --- Canvas Image Export & Share (QTY before PRICE + Enterprise Toggle) ---
+    // --- Canvas Image Export & Share ---
     function renderBillCanvas() {
       const { customer, dateTime, items, sum } = getBillData();
       const displayDate = formatDisplayDateTime(dateTime);
@@ -2307,15 +2435,16 @@
       rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
         dd.hidden = true;
       });
+      const hasCatalog = loadCatalogEntries().length > 0;
       rowsEl.querySelectorAll('.name').forEach(inp => {
-        if (loadCatalog().length > 0) {
+        if (hasCatalog) {
           inp.readOnly = true;
           inp.setAttribute('inputmode', 'none');
         }
       });
     }
 
-    // --- Row Management: Two-tap Item dropdown first, no keyboard popup on selection ---
+    // --- Row Management ---
     function addRow(focusQty = false, preset = null, skipTabSync = false) {
       const row = document.createElement('div');
       row.className = 'row';
@@ -2340,7 +2469,7 @@
       let highlightedIdx = -1;
 
       function setDropdownOnlyMode() {
-        if (loadCatalog().length > 0) {
+        if (loadCatalogEntries().length > 0) {
           nameInput.readOnly = true;
           nameInput.setAttribute('inputmode', 'none');
         } else {
@@ -2357,36 +2486,44 @@
 
       setDropdownOnlyMode();
 
+      // Strictly assigns the item name to the current row, updates recency queue, closes dropdown, and removes focus without moving anywhere or opening the mobile keyboard
       function applyCatalogChoice(item) {
         touchBillClock();
         nameInput.value = item;
+        bumpCatalogUsage(item);
         dropdownEl.hidden = true;
         highlightedIdx = -1;
         setDropdownOnlyMode();
         recalc();
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
         nameInput.blur();
       }
 
       function renderDropdown(showAll = false) {
-        const allItems = loadCatalog();
-        if (!allItems.length) {
+        const allEntries = loadCatalogEntries();
+        if (!allEntries.length) {
           dropdownEl.hidden = true;
           highlightedIdx = -1;
           return;
         }
         const q = showAll ? '' : nameInput.value.trim().toLowerCase();
         const matches = q
-          ? allItems.filter(it => it.toLowerCase().includes(q))
-          : allItems;
+          ? allEntries.filter(entry => entry.name.toLowerCase().includes(q))
+          : allEntries;
 
         dropdownEl.innerHTML = '';
         highlightedIdx = -1;
 
-        matches.forEach(item => {
+        matches.forEach(entry => {
           const opt = document.createElement('button');
           opt.type = 'button';
           opt.className = 'catalog-opt';
-          opt.textContent = item;
+          opt.dataset.val = entry.name;
+          opt.innerHTML = entry.fav
+            ? `<span class="catalog-opt-text">${escapeHtml(entry.name)}</span><span class="catalog-opt-star" aria-hidden="true">★</span>`
+            : `<span class="catalog-opt-text">${escapeHtml(entry.name)}</span>`;
 
           let touchStartX = 0;
           let touchStartY = 0;
@@ -2410,12 +2547,15 @@
           opt.addEventListener('pointerup', e => {
             if (movedBeyondThreshold) return;
             e.preventDefault();
-            applyCatalogChoice(item);
+            e.stopPropagation();
+            applyCatalogChoice(entry.name);
           });
 
           opt.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
             if (e.detail === 0) {
-              applyCatalogChoice(item);
+              applyCatalogChoice(entry.name);
             }
           });
 
@@ -2429,10 +2569,13 @@
           typeOpt.textContent = '⌨ Tap again to type custom name…';
           typeOpt.addEventListener('pointerup', e => {
             e.preventDefault();
+            e.stopPropagation();
             unlockKeyboardMode();
             renderDropdown(false);
           });
           typeOpt.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
             if (e.detail === 0) {
               unlockKeyboardMode();
               renderDropdown(false);
@@ -2454,33 +2597,36 @@
         }
       }
 
-      nameInput.addEventListener('pointerdown', () => {
+      nameInput.addEventListener('pointerdown', e => {
+        const hasCatalog = loadCatalogEntries().length > 0;
         rowsEl.querySelectorAll('.catalog-dropdown').forEach(dd => {
           if (dd !== dropdownEl) dd.hidden = true;
         });
         rowsEl.querySelectorAll('.name').forEach(inp => {
-          if (inp !== nameInput && loadCatalog().length > 0) {
+          if (inp !== nameInput && hasCatalog) {
             inp.readOnly = true;
             inp.setAttribute('inputmode', 'none');
           }
         });
 
-        if (loadCatalog().length === 0) {
+        if (!hasCatalog) {
           unlockKeyboardMode();
           return;
         }
 
         if (dropdownEl.hidden) {
+          e.preventDefault();
           setDropdownOnlyMode();
           renderDropdown(true);
         } else if (nameInput.readOnly) {
+          e.preventDefault();
           unlockKeyboardMode();
           renderDropdown(false);
         }
       });
 
       nameInput.addEventListener('focus', () => {
-        if (loadCatalog().length > 0 && dropdownEl.hidden) {
+        if (loadCatalogEntries().length > 0 && dropdownEl.hidden) {
           setDropdownOnlyMode();
           renderDropdown(true);
         }
@@ -2518,7 +2664,7 @@
           if (e.key === 'Enter' && highlightedIdx >= 0 && opts[highlightedIdx]) {
             e.preventDefault();
             e.stopPropagation();
-            applyCatalogChoice(opts[highlightedIdx].textContent);
+            applyCatalogChoice(opts[highlightedIdx].dataset.val);
             return;
           }
           if (e.key === 'Escape') {
@@ -2598,7 +2744,7 @@
       return row;
     }
 
-    // --- Save Bill: share / download first, then save once ---
+    // --- Save Bill ---
     let saveBusy = false;
     function openSaveDialog() {
       closeAllDropdowns();
@@ -2655,7 +2801,7 @@
 
     // Init
     loadEnterprisePref();
-    saveCatalog(loadCatalog());
+    saveCatalogEntries(loadCatalogEntries());
     saveHistory(loadHistory());
     saveArchives(loadArchives());
     loadTabsFromStorage();
